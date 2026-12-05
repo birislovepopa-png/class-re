@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
 <meta name="theme-color" content="#101522">
-<title>avito — 4.3 Флиппер</title>
+<title>АВРОРА — 4.3 Флиппер · МАОУ СОШ, Саратов</title>
 <style>
   :root {
     --av-bg: #ffffff;
@@ -463,6 +463,201 @@
   @media (max-width:500px) { #phone { min-height:100dvh;height:100dvh; } #screen { min-height:0; } #statusbar { padding-top:max(2px,env(safe-area-inset-top)); } }
 
 </style>
+
+<style id="aurora-redesign">
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@500;600;700&display=swap');
+:root{
+ --av-bg:#080d18;--av-text:#f2f6ff;--av-blue:#86aaff;--av-blue-d:#6388ed;
+ --av-green:#63d8b2;--av-red:#ff7188;--av-gray:rgba(255,255,255,.07);
+ --av-gray-2:rgba(255,255,255,.12);--av-border:rgba(210,226,255,.12);
+ --av-muted:#91a0ba;--av-shadow:0 18px 48px rgba(0,0,0,.24);
+ --h-status:0px;--h-header:76px;--h-nav:76px;
+}
+*{box-sizing:border-box}
+html,body{width:100%;height:100%;min-height:100%;margin:0;background:#080d18;color:var(--av-text);font-family:'Manrope',system-ui,sans-serif}
+body{overflow:hidden;user-select:auto;-webkit-user-select:auto}
+button,input{font:inherit}
+button{touch-action:manipulation;cursor:pointer}
+#stage{height:100dvh;width:100%;display:block;background:
+ radial-gradient(ellipse at 12% 0%,rgba(82,121,218,.22),transparent 36%),
+ radial-gradient(ellipse at 90% 30%,rgba(130,92,218,.16),transparent 34%),#080d18}
+#phone{width:100%;height:100dvh;max-width:1180px;margin:0 auto;padding:0;border:0;border-radius:0;box-shadow:none;background:transparent;display:flex}
+#screen{width:100%;height:100%;min-height:0;border-radius:0;overflow:hidden;background:linear-gradient(160deg,#101a2d 0%,#0a1120 58%,#0d1627 100%);display:flex;flex-direction:column;position:relative;isolation:isolate}
+#screen:before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 80% 8%,rgba(129,166,255,.13),transparent 32%),radial-gradient(ellipse at 0% 85%,rgba(144,112,255,.10),transparent 35%)}
+#notch,#statusbar{display:none!important}
+#header{height:auto;min-height:76px;flex:0 0 auto;padding:12px clamp(16px,4vw,36px);gap:12px;position:relative;z-index:20;background:rgba(12,20,36,.78);border:0;border-bottom:1px solid rgba(205,222,255,.12);backdrop-filter:blur(28px) saturate(170%);-webkit-backdrop-filter:blur(28px) saturate(170%)}
+.brand-lockup{display:flex;align-items:center;gap:11px;min-width:0}
+.brand-emblem{width:46px;height:46px;flex:0 0 46px;filter:drop-shadow(0 5px 16px rgba(120,155,255,.2))}
+.brand-copy{display:flex;flex-direction:column;gap:2px;line-height:1.05}
+.brand-copy strong{font-family:'Unbounded','Manrope',sans-serif;font-size:15px;letter-spacing:.3px;color:#f5f7ff}
+.brand-copy strong span{color:#9bb7ff}
+.brand-copy small{font-size:9px;font-weight:800;letter-spacing:1.7px;color:#8798b8}
+#header .wallet{margin-left:auto;background:rgba(255,255,255,.075);border:1px solid rgba(255,255,255,.13);color:#f3f6ff;border-radius:15px;padding:10px 14px;min-height:42px}
+#header .wallet .coin{color:#8ce3c2}
+.theme-toggle{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);color:#dce7ff}
+#main{min-height:0;flex:1;overflow:hidden}
+.page{min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:rgba(145,170,220,.25) transparent}
+#feed .topbar{padding:25px clamp(16px,4vw,36px) 8px}
+#feed .topbar h1,#leaderboard .topbar h1,#chat-page .topbar h1{font-family:'Unbounded','Manrope',sans-serif;font-size:clamp(23px,4vw,34px);letter-spacing:-1.1px;color:#f4f7ff}
+#feed .topbar p,#leaderboard .topbar p,#chat-page .topbar p{font-size:13px;color:#9baac4;line-height:1.55}
+.eyebrow{font-size:10px;letter-spacing:2px;color:#9bb7ff;font-weight:800}
+.hero-mark{width:76px;height:76px;flex:0 0 76px;border-radius:26px;background:linear-gradient(145deg,rgba(132,172,255,.17),rgba(151,115,255,.08));border:1px solid rgba(202,221,255,.16);box-shadow:inset 0 1px rgba(255,255,255,.16),0 16px 38px rgba(0,0,0,.2)}
+.search-wrap{height:50px;border-radius:16px;background:rgba(255,255,255,.065);border:1px solid rgba(208,224,255,.13);margin-top:20px}
+.search-wrap input{font-size:14px;color:#f5f7ff}
+.filter-row{padding:14px 0 6px}
+.filter-chip{padding:9px 15px;border-radius:99px;background:rgba(255,255,255,.055);border:1px solid rgba(210,225,255,.12);color:#aab8d0}
+.filter-chip.active{background:linear-gradient(135deg,rgba(111,155,255,.3),rgba(148,119,255,.22));color:white;border-color:rgba(151,182,255,.38)}
+#grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;padding:12px clamp(14px,3vw,34px) 34px}
+.card,.owned-card{min-width:0;background:rgba(255,255,255,.055);border:1px solid rgba(213,226,255,.11);border-radius:22px;box-shadow:0 12px 32px rgba(0,0,0,.16);overflow:hidden;transition:transform .22s ease,border-color .22s,box-shadow .22s}
+.card:active{transform:scale(.985)}
+.card .photo{height:auto;aspect-ratio: .88;min-height:0;background:#1a2942}
+.card .photo img{object-fit:cover;object-position:center 25%}
+.card .photo:after{content:"";position:absolute;inset:35% 0 0;background:linear-gradient(180deg,transparent,rgba(5,10,20,.62));z-index:1;pointer-events:none}
+.card .photo .idx{top:11px;left:11px;z-index:3;padding:6px 9px;border-radius:9px;background:rgba(7,12,24,.55);border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(12px);font-size:9px;letter-spacing:1px}
+.card .photo .price-tag{z-index:3;left:11px;bottom:11px;background:rgba(9,17,31,.78);border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(14px);padding:7px 11px;border-radius:11px;font-size:13px}
+.card .info{padding:13px;gap:5px}
+.card .name{font-size:14px;color:#f2f6ff;line-height:1.35;white-space:normal;min-height:38px}
+.card .sub{font-size:11px;color:#9aa9c2}
+.card .footer{padding-top:10px;gap:8px;align-items:center}
+.card .price{font-size:14px;color:#f6f8ff}
+.card .btn-buy,.btn-primary,.owned-card .btn-sell,#modal .sheet .actions .primary{min-height:44px;padding:10px 14px;border:0;border-radius:13px;background:linear-gradient(135deg,#77a6ff,#8a79ee);color:#fff;font-size:12px;font-weight:800;box-shadow:0 7px 18px rgba(95,130,240,.22);position:relative;z-index:4;pointer-events:auto}
+.card .btn-buy:disabled{opacity:.55}
+.card .btn-buy:active,.btn-primary:active{transform:scale(.97)}
+#nav{height:calc(76px + env(safe-area-inset-bottom));flex:0 0 calc(76px + env(safe-area-inset-bottom));padding:7px 10px calc(7px + env(safe-area-inset-bottom));background:rgba(11,18,32,.88);border-top:1px solid rgba(210,225,255,.12);backdrop-filter:blur(28px) saturate(170%);-webkit-backdrop-filter:blur(28px) saturate(170%);z-index:25}
+#nav .nav-item{gap:5px;font-size:10px;color:#8798b5;cursor:pointer}
+#nav .nav-item .ic svg{width:23px;height:23px;stroke:currentColor}
+#nav .nav-item.active{color:#a9c1ff}
+#nav .nav-item.active:before{top:-7px}
+.prof-head{margin:18px clamp(14px,3vw,34px) 0;padding:20px;border:1px solid rgba(212,226,255,.14);border-radius:24px;background:linear-gradient(135deg,rgba(255,255,255,.09),rgba(255,255,255,.025));box-shadow:var(--av-shadow)}
+.prof-av{flex:0 0 68px}
+.section-title{padding:22px clamp(16px,4vw,36px) 12px;color:#f4f7ff;font-weight:800}
+#owned-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:0 clamp(14px,3vw,34px) 20px}
+.owned-card .photo{height:auto;aspect-ratio:1/1}
+.owned-card .info{background:transparent}
+.btn-work{margin:8px clamp(14px,3vw,34px) 18px;width:calc(100% - clamp(28px,6vw,68px));min-height:48px;border-radius:15px;background:rgba(111,153,242,.12);border:1px solid rgba(137,174,255,.22);color:#eaf0ff}
+#chat-page .topbar,#leaderboard .topbar{padding:25px clamp(16px,4vw,36px) 12px}
+#chat-list{padding:4px clamp(14px,3vw,34px) 24px}
+.chat-item{min-height:76px;padding:12px;border:1px solid rgba(215,228,255,.10);border-radius:17px;margin:8px 0;background:rgba(255,255,255,.045);touch-action:manipulation}
+.chat-item .c-av{border:1px solid rgba(255,255,255,.2)}
+#chat-view{height:100%;min-height:0;background:rgba(10,17,30,.7);border-top:1px solid rgba(255,255,255,.08)}
+#chat-header,#chat-actions,#chat-compose{background:rgba(13,22,39,.92);border-color:rgba(210,225,255,.12)}
+#chat-header .c-name{color:#f4f7ff}
+#chat-header .back{color:#9bb9ff}
+#chat-messages{background:radial-gradient(ellipse at top,rgba(54,77,124,.2),transparent 60%),#0c1525;padding:16px}
+.bubble{max-width:86%;line-height:1.5;border-radius:17px}
+.bubble.bot{background:rgba(255,255,255,.09);color:#eff4ff;border:1px solid rgba(255,255,255,.08)}
+.bubble.me{background:linear-gradient(135deg,#527fdc,#7868db);color:white}
+#chat-compose{padding:10px 12px calc(10px + env(safe-area-inset-bottom))}
+#chat-compose input{min-height:48px;font-size:16px;border:1px solid rgba(255,255,255,.13);background:rgba(255,255,255,.07);border-radius:15px;color:white}
+#chat-compose button{min-height:48px;flex:0 0 48px;border-radius:15px;background:linear-gradient(135deg,#77a6ff,#8a79ee);touch-action:manipulation}
+#chat-actions button{min-height:44px;border-radius:13px;touch-action:manipulation}
+#modal{position:fixed;inset:0;z-index:80;align-items:flex-end;background:rgba(3,7,15,.68);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+#modal .sheet{width:min(100%,620px);margin:0 auto;max-height:90dvh;overflow-y:auto;padding:18px 20px calc(24px + env(safe-area-inset-bottom));border-radius:28px 28px 0 0;background:rgba(18,29,49,.97);border:1px solid rgba(225,235,255,.16);color:#f4f7ff}
+#modal .sheet h3{color:#fff;font-family:'Unbounded','Manrope',sans-serif;font-size:20px}
+#modal .sheet .row{border-color:rgba(255,255,255,.1);color:#aab8d0}
+#modal .sheet .row b{color:#f2f6ff}
+#modal .sheet .big-photo{height:auto;aspect-ratio:1.15;max-height:310px}
+#modal .sheet .actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#modal .sheet .actions button{min-height:50px;touch-action:manipulation}
+#modal .sheet .actions .secondary{background:rgba(255,255,255,.08);color:#dce7ff;border:1px solid rgba(255,255,255,.12)}
+#toast{z-index:100;top:16px;max-width:calc(100% - 28px);white-space:normal}
+#authGate{position:fixed;inset:0;z-index:120;padding:22px;background:radial-gradient(ellipse at 50% 0%,rgba(105,145,255,.23),transparent 44%),rgba(5,10,19,.9);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px)}
+#authCard{width:min(100%,430px);max-width:430px;padding:28px 24px;border-radius:28px;background:linear-gradient(145deg,rgba(24,38,62,.98),rgba(13,22,38,.98));border:1px solid rgba(218,231,255,.16);box-shadow:0 28px 90px rgba(0,0,0,.45);color:#f3f6ff}
+#authCard h2{font-family:'Unbounded','Manrope',sans-serif;font-size:20px;line-height:1.35}
+#authCard p{color:#aab8d0;line-height:1.6}
+#authCard label{color:#c7d4eb}
+#authCard input{min-height:48px;font-size:16px;border-radius:13px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.13);color:white}
+#authCard button{min-height:50px;border-radius:14px;background:linear-gradient(135deg,#77a6ff,#8a79ee);touch-action:manipulation}
+#leaderRows{padding:0 clamp(14px,3vw,34px)}
+.rank-row{background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.09);margin:8px 0;padding:13px}
+#leaderStatus,#leaderRefresh{margin:10px clamp(14px,3vw,34px)}
+body.light-mode #screen{background:linear-gradient(160deg,#f7faff,#eaf1fc)}
+body.light-mode #header,body.light-mode #nav{background:rgba(246,250,255,.88);color:#17243a;border-color:rgba(40,70,120,.12)}
+body.light-mode .brand-copy strong,body.light-mode #feed .topbar h1,body.light-mode #leaderboard .topbar h1,body.light-mode #chat-page .topbar h1,body.light-mode .card .name,body.light-mode .card .price,body.light-mode .section-title{color:#17243a}
+body.light-mode .brand-copy small,body.light-mode #feed .topbar p{color:#697a96}
+body.light-mode .card,body.light-mode .owned-card,body.light-mode .chat-item{background:rgba(255,255,255,.75);border-color:rgba(75,105,155,.13)}
+body.light-mode #nav .nav-item{color:#72819a}
+body.light-mode #nav .nav-item.active{color:#397cff}
+body.light-mode #chat-view,body.light-mode #chat-messages{background:#edf3fc}
+body.light-mode #chat-header,body.light-mode #chat-actions,body.light-mode #chat-compose{background:rgba(248,251,255,.96)}
+body.light-mode #chat-header .c-name{color:#17243a}
+body.light-mode #chat-compose input{color:#17243a;background:white}
+@media(min-width:640px){
+ #grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+ #owned-list{grid-template-columns:repeat(3,minmax(0,1fr))}
+ #nav{max-width:780px;width:100%;margin:0 auto;border:1px solid rgba(210,225,255,.13);border-bottom:0;border-radius:22px 22px 0 0}
+}
+@media(min-width:960px){
+ #phone{max-width:1180px}
+ #grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+ #owned-list{grid-template-columns:repeat(4,minmax(0,1fr))}
+ #main{padding-bottom:0}
+ #nav{border-radius:20px 20px 0 0}
+}
+@media(max-width:380px){
+ #header{min-height:66px;padding:9px 12px}
+ .brand-emblem{width:40px;height:40px;flex-basis:40px}
+ .brand-copy strong{font-size:13px}
+ .brand-copy small{font-size:8px;letter-spacing:1.2px}
+ #grid{gap:9px;padding-left:10px;padding-right:10px}
+ .card .info{padding:10px}
+ .card .btn-buy{padding:8px 9px;font-size:11px}
+ #modal .sheet .actions{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+</style>
+
+<style id="liquid-glass-26">
+/* Liquid Glass: directional highlights, optical edge layers, restrained material. */
+body {--ink:#f6f7fb;--muted:#b2bcca;--accent:#a9d1ff;--surface:rgba(35,44,60,.48);--floating:rgba(36,46,63,.66);--rim:rgba(255,255,255,.23);--shine:rgba(255,255,255,.45);--shade:rgba(0,0,0,.26);--wall:radial-gradient(ellipse at 12% 9%,#536b94 0%,transparent 42%),radial-gradient(ellipse at 94% 38%,#54496e 0%,transparent 46%),radial-gradient(ellipse at 28% 100%,#285d65 0%,transparent 49%),#111827;--av-text:var(--ink);--av-muted:var(--muted);--av-green:#8fe0bc;--av-blue:var(--accent);--av-border:var(--rim);--spring:cubic-bezier(.2,1.35,.35,1);color:var(--ink);color-scheme:dark;}
+body.light-mode {--ink:#182333;--muted:#526478;--accent:#005fc6;--surface:rgba(255,255,255,.53);--floating:rgba(247,251,255,.67);--rim:rgba(255,255,255,.83);--shine:rgba(255,255,255,.98);--shade:rgba(48,72,109,.14);--wall:radial-gradient(ellipse at 8% 8%,#b5d8f8 0%,transparent 43%),radial-gradient(ellipse at 98% 36%,#d6c3ef 0%,transparent 48%),radial-gradient(ellipse at 23% 100%,#a7d9d4 0%,transparent 50%),#e9edf5;--av-text:var(--ink);--av-muted:var(--muted);--av-green:#14784e;--av-blue:var(--accent);color-scheme:light;}
+html,body,button,input {font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','Segoe UI',sans-serif;}
+body #stage,body.light-mode #stage {background:var(--wall);}
+body #screen,body.light-mode #screen {background:transparent;color:var(--ink);}
+#screen::before{display:none;}
+body #header,body.light-mode #header {position:absolute;top:max(10px,env(safe-area-inset-top));left:clamp(10px,2.5vw,28px);right:clamp(10px,2.5vw,28px);min-height:64px;padding:8px 12px;border-radius:32px;gap:9px;}
+body #header,body #nav,body .search-wrap,body .prof-head,body .rank-row,body .chat-item,body #modal .sheet,body #authCard,body .btn-work,body .hero-mark,body.light-mode #header,body.light-mode #nav,body.light-mode .search-wrap,body.light-mode .prof-head,body.light-mode .rank-row,body.light-mode .chat-item,body.light-mode #modal .sheet {background:linear-gradient(145deg,rgba(255,255,255,.13),transparent 40%),var(--floating);border:1px solid var(--rim);box-shadow:inset 0 1px 1px var(--shine),inset 1px 0 2px var(--rim),inset 0 -2px 3px var(--shade),0 10px 32px var(--shade);backdrop-filter:blur(16px) saturate(155%);-webkit-backdrop-filter:blur(16px) saturate(155%);color:var(--ink);}
+.brand-copy strong,body.light-mode .brand-copy strong{font-family:inherit;font-size:15px;font-weight:750;letter-spacing:-.3px;color:var(--ink)}
+.brand-copy small,body.light-mode .brand-copy small{color:var(--muted);letter-spacing:.7px;font-size:9px}.brand-copy strong span{color:var(--accent)}
+.brand-emblem{width:38px;height:38px;flex-basis:38px;filter:none}
+body #header .wallet,body.light-mode #header .wallet,body .theme-toggle,body.light-mode .theme-toggle{border-radius:24px!important;background:var(--surface);border:1px solid var(--rim);box-shadow:inset 0 1px 1px var(--shine);color:var(--ink);min-height:42px;}
+body #header .wallet .coin{color:var(--av-green)}
+#main{height:100%;padding:0;}
+.page{padding-top:calc(max(10px,env(safe-area-inset-top)) + 76px);padding-bottom:calc(94px + env(safe-area-inset-bottom));scroll-padding-bottom:100px;}
+#profile{padding-bottom:calc(94px + env(safe-area-inset-bottom));}
+body #feed .topbar,body #leaderboard .topbar,body #chat-page .topbar{padding:22px clamp(16px,4vw,36px) 10px;}
+body #feed .topbar h1,body #leaderboard .topbar h1,body #chat-page .topbar h1,body.light-mode #feed .topbar h1,body.light-mode #leaderboard .topbar h1,body.light-mode #chat-page .topbar h1{font-family:inherit;color:var(--ink);font-size:clamp(30px,5vw,48px);font-weight:730;letter-spacing:-1.6px;line-height:1.04;}
+body #feed .topbar p,body #leaderboard .topbar p,body #chat-page .topbar p,body.light-mode #feed .topbar p,.eyebrow{color:var(--muted);}.eyebrow{letter-spacing:1.2px;font-weight:650;font-size:10px;}
+.hero-mark{border-radius:28px;}.search-wrap{border-radius:26px;height:50px;}.search-wrap input,body.light-mode .search-wrap input{color:var(--ink);font-size:16px;}.search-wrap input::placeholder{color:var(--muted);font-size:13px;}.search-wrap svg{stroke:var(--muted)}
+body .filter-chip,body.light-mode .filter-chip{background:var(--surface);border:1px solid var(--rim);color:var(--muted);font-size:12px;min-height:36px;font-weight:600;}
+body .filter-chip.active,body.light-mode .filter-chip.active{background:var(--floating);color:var(--ink);box-shadow:inset 0 1px 2px var(--shine),0 4px 12px var(--shade);border-color:var(--shine)}
+body .card,body .owned-card,body.light-mode .card,body.light-mode .owned-card{background:var(--surface);border:1px solid var(--rim);border-radius:28px;padding:6px;box-shadow:inset 0 1px 1px var(--shine),0 8px 22px var(--shade);color:var(--ink);}
+.card .photo,.owned-card .photo{border-radius:21px;overflow:hidden;}.card .photo{aspect-ratio:1/1;}.card .photo::after{opacity:.55;}.card .photo .idx,.card .photo .price-tag,.card .owned-badge{border-radius:99px;background:rgba(20,25,35,.44);border:1px solid rgba(255,255,255,.5);box-shadow:inset 0 1px 1px rgba(255,255,255,.55);backdrop-filter:blur(9px) saturate(150%);-webkit-backdrop-filter:blur(9px) saturate(150%);color:white;}.card .photo .price-tag{display:none;}
+body .card .name,body .card .price,body .owned-card .name,body .rank-name,body .section-title,body .prof-stats .st b,body.light-mode .card .name,body.light-mode .card .price{color:var(--ink);}.card .name{min-height:0;font-size:15px;font-weight:700;}.card .info{padding:10px 7px 7px;}.card .footer{flex-wrap:wrap;}.card .sub,body.light-mode .card .sub{color:var(--muted);font-size:12px;}.card .price{font-size:14px;}
+body .card .btn-buy,body .owned-card .btn-sell,body #modal .sheet .actions .primary,body #authCard button,body #chat-compose button,body #final button,body .btn-primary{background:linear-gradient(165deg,#3698ff,#0866df);border:1px solid rgba(255,255,255,.45);box-shadow:inset 0 1px 1px rgba(255,255,255,.65),0 4px 12px rgba(0,70,170,.2);color:white;border-radius:99px;font-weight:650;min-height:40px;}
+body button:disabled{opacity:.48;cursor:default;}
+body #nav,body.light-mode #nav{position:absolute;bottom:calc(10px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:calc(100% - 24px);max-width:480px;height:70px;min-height:70px;padding:5px;border-radius:36px;margin:0;gap:3px;z-index:25;}
+body #nav .nav-item,body.light-mode #nav .nav-item{position:relative;z-index:1;min-width:0;border-radius:29px;color:var(--muted);font-size:11px;font-weight:600;gap:4px;transition:color .25s,transform .35s var(--spring);}
+body #nav .nav-item.active,body.light-mode #nav .nav-item.active{color:var(--accent);}
+body #nav .nav-item.active::before{display:none;}
+#nav::before{content:'';position:absolute;top:5px;bottom:5px;left:5px;width:calc((100% - 19px)/4);border-radius:30px;background:linear-gradient(150deg,rgba(255,255,255,.23),rgba(255,255,255,.07));border:1px solid var(--rim);box-shadow:inset 0 1px 2px var(--shine),0 3px 8px var(--shade);transform:translateX(calc(var(--tab,0) * (100% + 3px)));transition:transform .48s var(--spring);pointer-events:none;}
+#nav:has([data-page=profile].active){--tab:1}#nav:has([data-page=leaderboard].active){--tab:2}#nav:has([data-page=chat-page].active){--tab:3}
+#nav .nav-item .ic svg{stroke-width:1.8;}
+body .prof-head,body.light-mode .prof-head{border-radius:30px;}.prof-meta h2,.prof-meta p,.prof-stats .st{color:var(--ink)}.section-title{font-size:19px;}.btn-work{border-radius:26px;}.work-reward,.owned-card .price,.rank-earned{color:var(--av-green)}
+body #chat-view,body #chat-messages,body.light-mode #chat-view,body.light-mode #chat-messages{background:transparent;border:0;}body #chat-header,body #chat-actions,body #chat-compose,body.light-mode #chat-header,body.light-mode #chat-actions,body.light-mode #chat-compose{background:var(--floating);border-color:var(--rim);backdrop-filter:blur(14px);color:var(--ink);}
+body #chat-header .c-name,body.light-mode #chat-header .c-name{color:var(--ink)}body .bubble.bot,body.light-mode .bubble.bot{background:var(--surface);color:var(--ink);border-color:var(--rim)}body .bubble.me{background:#0878e8;color:white;}body #chat-compose input,body.light-mode #chat-compose input,body #authCard input{background:var(--surface);color:var(--ink);border:1px solid var(--rim);border-radius:22px;}
+body #modal{background:rgba(0,0,0,.22);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);padding:10px;}
+body #modal .sheet,body.light-mode #modal .sheet{border-radius:36px;margin-bottom:env(safe-area-inset-bottom);padding:18px 20px 24px;max-height:88dvh;}body #modal .sheet h3,body.light-mode #modal .sheet h3{font-family:inherit;font-size:25px;color:var(--ink)}body #modal .sheet .row,body #modal .sheet .row b,body.light-mode #modal .sheet .row b{color:var(--ink);border-color:var(--rim)}body #modal .sheet .actions .secondary,body.light-mode #modal .sheet .actions .secondary{background:var(--surface);color:var(--ink);border:1px solid var(--rim);border-radius:99px;}
+body #authGate{background:var(--wall);backdrop-filter:none;padding:20px;overflow:auto;}body #authCard{border-radius:38px;padding:30px 25px;max-height:100%;overflow:auto;}body #authCard h2{font-family:inherit;font-size:28px;letter-spacing:-1px;color:var(--ink);}body #authCard p,body #authCard label{color:var(--muted);}body #authCard input::placeholder{color:var(--muted);}body #authCard .auth-mark{border-radius:28px;background:var(--surface);border:1px solid var(--rim);box-shadow:inset 0 1px 2px var(--shine);color:var(--ink);}
+body #final,body.light-mode #final{position:absolute;background:var(--wall);color:var(--ink)}
+button,.nav-item,.card,.filter-chip{transition:transform .36s var(--spring),background .25s,color .25s;}
+button:not(:disabled):active,#nav .nav-item:active{transform:scale(.94);}.card:active{transform:scale(.98)}.page.active{animation:glass-in .3s ease-out;}@keyframes glass-in{from{opacity:.65;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;}
+@media(max-width:380px){body #header{gap:6px;padding:7px 9px}.brand-copy small{font-size:8px;letter-spacing:0}.brand-copy strong{font-size:13px}.brand-emblem{width:32px;height:32px;flex-basis:32px}body #header .wallet{padding:6px 9px!important;font-size:12px}.theme-toggle{flex-basis:36px;width:36px}.card .info{padding:8px 4px}.card .name{font-size:13px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){body{--floating:#303c50;--surface:#303c50}body.light-mode{--floating:#f1f5fb;--surface:#f1f5fb}}
+</style>
+
 </head>
 <body>
 <div id="stage">
@@ -480,7 +675,15 @@
       </div>
 
       <div id="header">
-        <div class="logo">avito<span>.</span><small> 4.3 Флиппер</small></div>
+        <div class="brand-lockup">
+          <svg class="brand-emblem" viewBox="0 0 64 64" role="img" aria-label="Эмблема Аврора">
+            <defs><linearGradient id="auroraMark" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#9be7ff"/><stop offset=".52" stop-color="#7c9dff"/><stop offset="1" stop-color="#b69aff"/></linearGradient></defs>
+            <path d="M32 4 54 16v22L32 60 10 38V16L32 4Z" fill="rgba(135,174,255,.10)" stroke="url(#auroraMark)" stroke-width="2"/>
+            <path d="M16 39c7-15 13-22 16-22s9 7 16 22M22 39h20M27 29h10" fill="none" stroke="url(#auroraMark)" stroke-width="3" stroke-linecap="round"/>
+            <path d="m25 45 7-7 7 7" fill="none" stroke="#d8e6ff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <div class="brand-copy"><strong>АВРОРА <span>43</span></strong><small>МАОУ СОШ · САРАТОВ</small></div>
+        </div>
         <button id="themeToggle" class="theme-toggle" type="button" aria-label="Переключить тему" onclick="toggleTheme()"> </button>
         <div class="wallet" id="walletDisplay">
           <span class="coin">₽</span> <span id="balanceText">10 000</span>
@@ -490,7 +693,7 @@
       <div id="main">
         <div id="feed" class="page active">
           <div class="topbar">
-            <div class="feed-heading"><div><div class="eyebrow">43CLASS MARKET</div><h1>4.3 Флиппер</h1><p>Коллекция начинается с одного лота.</p></div><div class="hero-mark" aria-hidden="true"><svg viewBox="0 0 80 80"><defs><linearGradient id="orb" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#9bc4ff"/><stop offset="1" stop-color="#7765ed"/></linearGradient></defs><circle cx="40" cy="40" r="34" fill="url(#orb)" opacity=".22"/><path d="M23 49 40 18l17 31-17 13z" fill="none" stroke="url(#orb)" stroke-width="3" stroke-linejoin="round"/><path d="m31 43 9-17 9 17-9 7z" fill="url(#orb)" opacity=".8"/></svg></div></div>
+            <div class="feed-heading"><div><div class="eyebrow">МАОУ СОШ · САРАТОВ</div><h1>Маркет 4.3</h1><p>Коллекция класса. Найди свой следующий лот.</p></div><div class="hero-mark" aria-hidden="true"><svg viewBox="0 0 80 80"><defs><linearGradient id="orb" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#9bc4ff"/><stop offset="1" stop-color="#7765ed"/></linearGradient></defs><circle cx="40" cy="40" r="34" fill="url(#orb)" opacity=".22"/><path d="M23 49 40 18l17 31-17 13z" fill="none" stroke="url(#orb)" stroke-width="3" stroke-linejoin="round"/><path d="m31 43 9-17 9 17-9 7z" fill="url(#orb)" opacity=".8"/></svg></div></div>
             <div class="search-wrap"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5"/></svg><input id="lotSearch" type="search" placeholder="Найти персонажа или продавца" autocomplete="off"></div>
             <div class="filter-row" id="filterRow"><button class="filter-chip active" type="button" data-filter="all">Все лоты</button><button class="filter-chip" type="button" data-filter="available">Доступные</button><button class="filter-chip" type="button" data-filter="owned">Мои покупки</button></div>
           </div>
@@ -502,7 +705,7 @@
             <div class="prof-av" id="profAv">А</div>
             <div class="prof-meta">
               <h2 id="profName">Игрок</h2>
-              <p id="profRole">Участник класса 4.3</p>
+              <p id="profRole">АВРОРА · МАОУ СОШ, Саратов</p>
               <div class="prof-stats">
                 <div class="st">Собрано <b id="profOwned">0/16</b></div>
                 <div class="st">Баланс <b id="profBalance">0</b></div>
@@ -523,7 +726,7 @@
         </div>
 
         <div id="chat-page" class="page">
-          <div class="topbar"><div class="eyebrow">MESSAGES</div><h1>Сообщения</h1><p>Демо-диалоги продавцов. Переписка хранится на этом устройстве.</p></div><div id="chat-list"></div>
+          <div class="topbar"><div class="eyebrow">АВРОРА · 43</div><h1>Чаты</h1><p>Обсуждай лоты и предлагай свою цену продавцам.</p></div><div id="chat-list"></div>
           <div id="chat-view">
             <div id="chat-header">
               <span class="back" onclick="closeChat()">‹</span>
@@ -531,7 +734,7 @@
               <div class="c-name" id="chName">Бот</div>
             </div>
             <div id="chat-messages"></div>
-            <form id="chat-compose" onsubmit="sendChatMessage(event)"><input id="chatInput" maxlength="240" placeholder="Напиши продавцу или предложи цену…" autocomplete="off"><button type="submit" aria-label="Отправить">↑</button></form>
+            <form id="chat-compose" onsubmit="sendChatMessage(event)"><input id="chatInput" type="text" inputmode="text" maxlength="240" placeholder="Сообщение или цена, например 850 ₽…" autocomplete="off"><button type="submit" aria-label="Отправить">↑</button></form>
             <div id="chat-actions"></div>
           </div>
         </div>
@@ -567,8 +770,8 @@
       <div id="authGate">
         <div id="authCard">
           <div class="auth-mark"><span class="auth-symbol">43</span></div>
-          <h2>avito · 4.3 Флиппер</h2>
-          <p>Торговая площадка класса. Создай профиль, чтобы сохранять прогресс и участвовать в общем рейтинге.</p>
+          <h2>АВРОРА · 4.3 Флиппер</h2>
+          <p>Классная торговая площадка МАОУ СОШ, Саратов. Создай профиль, собирай коллекцию и общайся с продавцами.</p>
           <form id="authForm">
             <label for="playerName">Имя или игровой ник</label>
             <input id="playerName" maxlength="32" autocomplete="name" placeholder="Например, Алексей или Alex" required>
@@ -709,9 +912,11 @@
     const light=document.body.classList.contains("light-mode");
     localStorage.setItem("class_market_theme_43", light?"light":"dark");
     $("themeToggle").textContent="";
-    document.querySelector('meta[name="theme-color"]').content=light?"#f4f7fc":"#101522";
+    document.querySelector('meta[name="theme-color"]').content=light?"#e9edf5":"#111827";
   };
-  if(localStorage.getItem("class_market_theme_43")==="light"){document.body.classList.add("light-mode");}
+  const savedTheme=localStorage.getItem("class_market_theme_43");
+  if(savedTheme === "light" || (!savedTheme && matchMedia("(prefers-color-scheme: light)").matches)){document.body.classList.add("light-mode");}
+  document.querySelector('meta[name="theme-color"]').content=document.body.classList.contains("light-mode")?"#e9edf5":"#111827";
 
 
   const toast = (msg, type) => {
@@ -749,7 +954,7 @@
     setTimeout(()=>$("walletDisplay").classList.remove("flash"), 400);
   }
   function updateProfile(){
-    if (currentUser) { $("profName").textContent = currentUser.name; $("profRole").textContent = "Участник класса 4.3"; }
+    if (currentUser) { $("profName").textContent = currentUser.name; $("profRole").textContent = "АВРОРА · МАОУ СОШ, Саратов"; }
     $("profOwned").textContent = S.owned.size + "/" + TOTAL_LOTS;
     $("profBalance").textContent = fmt(S.balance) + " ₽";
     $("invCount").textContent = S.owned.size;
