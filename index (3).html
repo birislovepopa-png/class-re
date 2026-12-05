@@ -1,9 +1,10 @@
 <!DOCTYPE html>
-<html lang="ru">
+rm <index class="htmlrm index.htm</index><html lang="ru">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
 <meta name="theme-color" content="#101522">
+<meta name="ui-build" content="chat-v4">
 <title>АВРОРА — 4.3 Флиппер · МАОУ СОШ, Саратов</title>
 <style>
   :root {
@@ -465,7 +466,7 @@
 </style>
 
 <style id="aurora-redesign">
-@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@500;600;700&display=swap');
+
 :root{
  --av-bg:#080d18;--av-text:#f2f6ff;--av-blue:#86aaff;--av-blue-d:#6388ed;
  --av-green:#63d8b2;--av-red:#ff7188;--av-gray:rgba(255,255,255,.07);
@@ -658,6 +659,63 @@ button:not(:disabled):active,#nav .nav-item:active{transform:scale(.94);}.card:a
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){body{--floating:#303c50;--surface:#303c50}body.light-mode{--floating:#f1f5fb;--surface:#f1f5fb}}
 </style>
 
+<style id="mobile-fix-v2">
+/* Mobile chat containment and lightweight glass */
+body #header,body.light-mode #header,body #nav,body.light-mode #nav{backdrop-filter:blur(8px) saturate(125%);-webkit-backdrop-filter:blur(8px) saturate(125%);box-shadow:inset 0 1px 1px var(--shine),0 5px 16px var(--shade)}
+body .card,body .owned-card,body .chat-item,body .rank-row,body .search-wrap,body .prof-head,body .btn-work,body .hero-mark,body #chat-header,body #chat-actions,body #chat-compose,body #modal .sheet,body #authCard,body .card .photo .idx,body .card .owned-badge{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;box-shadow:inset 0 1px 0 var(--rim),0 3px 10px var(--shade)}
+body #chat-page.chat-open{overflow:hidden;min-height:0;gap:0;scroll-behavior:auto}
+body #chat-page.chat-open>.topbar{display:none}
+body #chat-view.active{height:auto;flex:1 1 0;min-height:0;min-width:0;overflow:hidden;margin:0 12px;border:1px solid var(--rim);border-radius:24px}
+#chat-header,#chat-compose,#chat-actions{flex:0 0 auto;min-width:0;max-width:100%}
+#chat-header .c-av{width:42px;height:42px;flex:0 0 42px;overflow:hidden;border-radius:50%;display:grid;place-items:center;background:var(--surface)}
+#chat-header .c-av img,.chat-item .c-av img{display:block;width:100%;height:100%;max-width:100%;max-height:100%;object-fit:cover}
+#chat-header .c-name{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#chat-header .back{flex:0 0 32px;min-height:40px;display:grid;place-items:center}
+#chat-messages{flex:1 1 0;min-height:0;min-width:0;overflow:auto;overscroll-behavior:contain;scroll-behavior:auto}
+#chat-messages .bubble{flex-shrink:0;overflow-wrap:anywhere;animation:none}
+body #chat-compose{padding:8px;gap:6px}body #chat-compose input{width:0;min-width:0;flex:1 1 0}
+body #chat-actions{padding:8px;gap:6px}body #chat-actions button{min-width:0;flex:1 1 100px;font-size:12px;white-space:normal;overflow-wrap:anywhere}
+body .page.active{animation:none;scroll-behavior:auto}
+.market-summary{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0 14px}.market-summary>div{background:var(--surface);border:1px solid var(--rim);border-radius:18px;padding:12px;min-width:0}.market-summary span{display:block;font-size:11px;color:var(--muted);margin-bottom:5px}.market-summary strong{font-size:clamp(17px,4vw,25px);color:var(--ink);font-variant-numeric:tabular-nums}.market-summary small{display:block;font-size:10px;color:var(--muted);margin-top:5px}
+@media(max-height:500px){body #chat-page.chat-open{padding-top:76px;padding-bottom:72px}body #nav,body.light-mode #nav{height:56px;min-height:56px}body #chat-actions button{min-height:34px}}
+</style>
+<style id="compact-glass-v3">
+/* Compact market: smaller portraits, stable image boxes, lightweight glass. */
+body{--wall:radial-gradient(ellipse at 12% 0%,#344b72 0%,transparent 48%),radial-gradient(ellipse at 100% 65%,#34345a 0%,transparent 52%),#101827;--surface:rgba(39,51,72,.72);--floating:rgba(35,47,67,.83);--rim:rgba(204,222,255,.19);--shine:rgba(255,255,255,.32)}
+body.light-mode{--wall:radial-gradient(ellipse at 10% 0%,#c2ddff 0%,transparent 50%),radial-gradient(ellipse at 100% 75%,#dcd3fa 0%,transparent 55%),#f1f5fb;--surface:rgba(255,255,255,.78);--floating:rgba(247,250,255,.88)}
+body #header,body.light-mode #header{min-height:54px;border-radius:28px;padding:6px 10px;gap:7px}
+body #header .wallet,body .theme-toggle{min-height:36px} .brand-emblem{width:32px;height:32px;flex-basis:32px}
+body #nav,body.light-mode #nav{height:60px;min-height:60px;border-radius:31px;max-width:440px}#nav::before{border-radius:25px}body #nav .nav-item{border-radius:25px;gap:2px}
+.page{min-height:0;padding-top:calc(max(10px,env(safe-area-inset-top)) + 65px);padding-bottom:calc(80px + env(safe-area-inset-bottom))}body #profile{padding-bottom:calc(80px + env(safe-area-inset-bottom))}
+body #feed .topbar,body #leaderboard .topbar,body #chat-page .topbar{padding:14px 16px 8px}body #feed .topbar h1,body #leaderboard .topbar h1,body #chat-page .topbar h1,body.light-mode #feed .topbar h1,body.light-mode #leaderboard .topbar h1,body.light-mode #chat-page .topbar h1{font-size:clamp(28px,4vw,40px);letter-spacing:-1px}
+.hero-mark{width:48px;height:48px;flex:0 0 48px;border-radius:17px}.hero-mark svg{width:40px;height:40px}.market-summary{gap:8px;margin:10px 0}.market-summary>div{border-radius:17px;padding:10px 12px}.market-summary strong{font-size:21px}.market-summary small{line-height:1.3}.search-wrap{height:42px;border-radius:21px}.filter-row{padding:9px 0 3px}
+#grid,#owned-list{gap:10px;padding:8px 14px 20px;align-items:start}
+body .card,body .owned-card,body.light-mode .card,body.light-mode .owned-card{min-width:0;border-radius:21px;padding:8px;box-shadow:inset 0 1px 0 var(--rim);overflow:hidden}
+body .card .photo,body .owned-card .photo{width:100%;height:clamp(82px,24vw,124px);max-height:124px;aspect-ratio:auto;border-radius:14px;background:rgba(128,148,180,.12);position:relative;overflow:hidden}
+body .card .photo img,body .owned-card .photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center;transform:none!important;transition:none;filter:none}
+body .card .photo::after{display:none}.card .owned-badge{font-size:8px;padding:3px 6px;top:4px;right:4px}
+.card .info,.owned-card .info{padding:8px 3px 3px;min-width:0}.card .name,.owned-card .name{font-size:14px;line-height:1.25}.card .sub{font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.card .footer{gap:6px;padding-top:8px;flex-wrap:nowrap}.card .price{font-size:13px;white-space:nowrap}body .card .btn-buy,body .owned-card .btn-sell{min-height:32px;padding:5px 10px;font-size:12px;box-shadow:none;border-color:transparent;background:#1879e8}
+body #modal .sheet .big-photo{height:132px;width:100%;aspect-ratio:auto;max-height:132px;border-radius:18px;background:var(--surface)}body #modal .sheet .big-photo img{object-fit:contain;object-position:center}
+body #chat-view.active{margin:0 10px;border-radius:21px;background:var(--surface)}body #chat-header,body.light-mode #chat-header{padding:8px 10px;gap:8px;border-bottom:1px solid var(--rim);box-shadow:none}#chAv{width:36px!important;height:36px!important;flex:0 0 36px!important;position:relative;overflow:hidden;border-radius:50%}#chAv img{position:absolute;inset:0;width:100%!important;height:100%!important;max-width:100%!important;max-height:100%!important;object-fit:cover}body .chat-item{border-radius:18px;padding:10px;gap:10px;box-shadow:none}.chat-item .c-av{width:38px;height:38px;flex:0 0 38px;overflow:hidden}.chat-item .c-info{min-width:0}.chat-item .c-last{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#chat-messages{padding:12px;gap:8px}body .bubble{font-size:14px;line-height:1.4;padding:9px 12px;box-shadow:none}body .bubble.bot{border-radius:17px 17px 17px 5px}body .bubble.me{border-radius:17px 17px 5px 17px}body #chat-compose,body #chat-actions{box-shadow:none;padding:7px 9px}body #chat-compose input{font-size:16px;min-height:40px}body #chat-compose button{min-height:40px;flex:0 0 40px;width:40px}body #chat-actions button{min-height:36px;border-radius:14px}
+@media(max-width:360px){#grid,#owned-list{gap:8px;padding-inline:10px}.card .footer{flex-wrap:wrap}.card .btn-buy{width:100%}.brand-copy small{display:none}}
+@media(min-width:650px){body .card .photo,body .owned-card .photo{height:124px}}
+@media(max-height:500px){body #chat-page.chat-open{padding-top:65px;padding-bottom:72px}}
+</style>
+
+<style id="chat-v4">
+#chat-page #chat-list{padding:8px 16px 20px;min-width:0;max-width:100%;box-sizing:border-box}
+#chat-page .chat-item{display:flex!important;align-items:center!important;min-height:64px!important;max-width:100%;overflow:hidden!important;box-sizing:border-box;gap:12px;padding:10px 12px!important}
+#chat-page .c-info{flex:1 1 0;min-width:0;overflow:hidden}
+#chat-page .c-name{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#chat-page .c-av img{display:none!important}
+#chat-page #chat-view{max-width:100%;box-sizing:border-box}
+</style>
+<style id="chat-no-photos">
+#chat-page img,#chat-page .c-av{display:none!important}
+#chat-page,#chat-page *{background-image:none!important}
+#chat-page .chat-item{min-height:58px!important}
+#chat-page #chat-header .c-name{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+</style>
 </head>
 <body>
 <div id="stage">
@@ -693,8 +751,8 @@ button:not(:disabled):active,#nav .nav-item:active{transform:scale(.94);}.card:a
       <div id="main">
         <div id="feed" class="page active">
           <div class="topbar">
-            <div class="feed-heading"><div><div class="eyebrow">МАОУ СОШ · САРАТОВ</div><h1>Маркет 4.3</h1><p>Коллекция класса. Найди свой следующий лот.</p></div><div class="hero-mark" aria-hidden="true"><svg viewBox="0 0 80 80"><defs><linearGradient id="orb" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#9bc4ff"/><stop offset="1" stop-color="#7765ed"/></linearGradient></defs><circle cx="40" cy="40" r="34" fill="url(#orb)" opacity=".22"/><path d="M23 49 40 18l17 31-17 13z" fill="none" stroke="url(#orb)" stroke-width="3" stroke-linejoin="round"/><path d="m31 43 9-17 9 17-9 7z" fill="url(#orb)" opacity=".8"/></svg></div></div>
-            <div class="search-wrap"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5"/></svg><input id="lotSearch" type="search" placeholder="Найти персонажа или продавца" autocomplete="off"></div>
+            <div class="feed-heading"><div><div class="eyebrow">МАОУ СОШ · САРАТОВ</div><h1>Маркет 4.3</h1><p>Торгуй в любом порядке, договаривайся о ценах и зарабатывай для класса.</p></div><div class="hero-mark" aria-hidden="true"><svg viewBox="0 0 80 80"><defs><linearGradient id="orb" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#9bc4ff"/><stop offset="1" stop-color="#7765ed"/></linearGradient></defs><circle cx="40" cy="40" r="34" fill="url(#orb)" opacity=".22"/><path d="M23 49 40 18l17 31-17 13z" fill="none" stroke="url(#orb)" stroke-width="3" stroke-linejoin="round"/><path d="m31 43 9-17 9 17-9 7z" fill="url(#orb)" opacity=".8"/></svg></div></div>
+            <div class="market-summary"><div><span>Индекс рынка</span><strong id="marketIndex">100.0</strong><small>Среднее изменение цен лотов</small></div><div><span>Прибыль от сделок</span><strong id="tradeProfit">0 ₽</strong><small>На этом устройстве</small></div></div><div class="search-wrap"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5"/></svg><input id="lotSearch" type="search" placeholder="Найти персонажа или продавца" autocomplete="off"></div>
             <div class="filter-row" id="filterRow"><button class="filter-chip active" type="button" data-filter="all">Все лоты</button><button class="filter-chip" type="button" data-filter="available">Доступные</button><button class="filter-chip" type="button" data-filter="owned">Мои покупки</button></div>
           </div>
           <div id="grid"></div>
@@ -707,7 +765,7 @@ button:not(:disabled):active,#nav .nav-item:active{transform:scale(.94);}.card:a
               <h2 id="profName">Игрок</h2>
               <p id="profRole">АВРОРА · МАОУ СОШ, Саратов</p>
               <div class="prof-stats">
-                <div class="st">Собрано <b id="profOwned">0/16</b></div>
+                <div class="st">Лотов <b id="profOwned">0</b></div>
                 <div class="st">Баланс <b id="profBalance">0</b></div>
               </div>
             </div>
@@ -719,7 +777,7 @@ button:not(:disabled):active,#nav .nav-item:active{transform:scale(.94);}.card:a
         </div>
 
         <div id="leaderboard" class="page">
-          <div class="topbar"><div class="eyebrow">COMMUNITY</div><h1>Рейтинг класса</h1><p>Кто больше заработал за подработки</p></div>
+          <div class="topbar"><div class="eyebrow">COMMUNITY</div><h1>Рейтинг класса</h1><p>Общий рейтинг заработка за подработки. Прибыль от торговли пока хранится на устройстве.</p></div>
           <div id="leaderRows"></div>
           <div id="leaderStatus">Подключаем рейтинг…</div>
           <button id="leaderRefresh" onclick="loadLeaderboard()">Обновить рейтинг</button>
@@ -730,7 +788,6 @@ button:not(:disabled):active,#nav .nav-item:active{transform:scale(.94);}.card:a
           <div id="chat-view">
             <div id="chat-header">
               <span class="back" onclick="closeChat()">‹</span>
-              <div class="c-av" id="chAv">?</div>
               <div class="c-name" id="chName">Бот</div>
             </div>
             <div id="chat-messages"></div>
@@ -831,6 +888,10 @@ button:not(:disabled):active,#nav .nav-item:active{transform:scale(.94);}.card:a
     { id: 20, name: "Арина М.", price: 1600, seller: "Арина", img: 15 }
   ];
 
+  const BASE_PRICES = new Map(LOT_DATA.map(l => [l.id,l.price]));
+  // Stable shuffled display; IDs remain unchanged for existing saves.
+  const MARKET_ORDER = [...LOT_DATA];
+  for(let i=MARKET_ORDER.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[MARKET_ORDER[i],MARKET_ORDER[j]]=[MARKET_ORDER[j],MARKET_ORDER[i]];}
   const TOTAL_LOTS = LOT_DATA.length;
   const S = {
     balance: 10000,
@@ -840,7 +901,8 @@ button:not(:disabled):active,#nav .nav-item:active{transform:scale(.94);}.card:a
     chats: {},
     activeChat: null,
     lastWork: 0,
-    classCollected: false,
+    tradeProfit: 0,
+    costs: {},
   };
 
   const DEVICE_KEY = "class_market_device_v1";
@@ -874,6 +936,7 @@ button:not(:disabled):active,#nav .nav-item:active{transform:scale(.94);}.card:a
       status.textContent = data.players.length ? "Общий рейтинг обновлён" : "Пока нет участников. Стань первым!";
     } catch (e) { status.textContent = "Рейтинг недоступен: " + e.message; }
   }
+  window.loadLeaderboard=loadLeaderboard;
   async function registerPlayer(name, classCode) {
     const data = await api("register", {name, classCode});
     currentUser = data.player;
@@ -894,7 +957,7 @@ button:not(:disabled):active,#nav .nav-item:active{transform:scale(.94);}.card:a
   function fmt(n){ return n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, " "); }
   const stateKey = () => "class_market_state_43_" + (currentUser?.device_id || deviceId);
   function saveGameState(){
-    try { localStorage.setItem(stateKey(), JSON.stringify({balance:S.balance, owned:[...S.owned], prices:LOT_DATA.map(x=>[x.id,x.price]), chats:S.chats, cooldowns:S.cooldowns})); } catch(e) {}
+    try { localStorage.setItem(stateKey(), JSON.stringify({balance:S.balance, owned:[...S.owned], prices:LOT_DATA.map(x=>[x.id,x.price]), chats:S.chats, cooldowns:S.cooldowns, tradeProfit:S.tradeProfit, costs:S.costs})); } catch(e) {}
   }
   function loadGameState(){
     try {
@@ -903,6 +966,8 @@ button:not(:disabled):active,#nav .nav-item:active{transform:scale(.94);}.card:a
       if(Array.isArray(saved.prices)) saved.prices.forEach(([id,price])=>{const lot=LOT_DATA.find(l=>l.id===id);if(lot&&Number.isFinite(Number(price)))lot.price=Number(price);});
       if(saved.chats && typeof saved.chats==="object") Object.keys(saved.chats).forEach(k=>{if(Array.isArray(saved.chats[k]) && S.chats[k]) S.chats[k]=saved.chats[k].slice(-100);});
       if(saved.cooldowns && typeof saved.cooldowns==="object") S.cooldowns=saved.cooldowns;
+      if(Number.isFinite(saved.tradeProfit)) S.tradeProfit=saved.tradeProfit;
+      if(saved.costs && typeof saved.costs==="object") S.costs=saved.costs;
       if(Number.isFinite(Number(saved.balance))) S.balance=Number(saved.balance);
     } catch(e) {}
   }
@@ -950,12 +1015,14 @@ button:not(:disabled):active,#nav .nav-item:active{transform:scale(.94);}.card:a
   // ---------- UI Helpers ----------
   function updateWallet(){
     $("balanceText").textContent = fmt(S.balance);
+    $("tradeProfit").textContent = (S.tradeProfit>0?"+":"")+fmt(S.tradeProfit)+" ₽";
+    $("marketIndex").textContent = (100*LOT_DATA.reduce((sum,l)=>sum+l.price/BASE_PRICES.get(l.id),0)/TOTAL_LOTS).toFixed(1);
     $("walletDisplay").classList.add("flash");
     setTimeout(()=>$("walletDisplay").classList.remove("flash"), 400);
   }
   function updateProfile(){
     if (currentUser) { $("profName").textContent = currentUser.name; $("profRole").textContent = "АВРОРА · МАОУ СОШ, Саратов"; }
-    $("profOwned").textContent = S.owned.size + "/" + TOTAL_LOTS;
+    $("profOwned").textContent = S.owned.size;
     $("profBalance").textContent = fmt(S.balance) + " ₽";
     $("invCount").textContent = S.owned.size;
   }
@@ -966,7 +1033,7 @@ button:not(:disabled):active,#nav .nav-item:active{transform:scale(.94);}.card:a
     const grid = $("grid");
     const query = ($("lotSearch")?.value || "").trim().toLocaleLowerCase("ru");
     grid.innerHTML = "";
-    const visibleLots = LOT_DATA.filter(lot => {
+    const visibleLots = MARKET_ORDER.filter(lot => {
       const owned = S.owned.has(lot.id);
       const matchesFilter = activeFilter === "all" || (activeFilter === "available" && !owned) || (activeFilter === "owned" && owned);
       const matchesQuery = !query || (lot.name + " " + lot.seller + " " + lot.id).toLocaleLowerCase("ru").includes(query);
@@ -983,7 +1050,7 @@ button:not(:disabled):active,#nav .nav-item:active{transform:scale(.94);}.card:a
       card.innerHTML = `
         <div class="photo ${colorFor(lot.name)}">
           <img src="${IMAGES[lot.img]}" alt="${lot.name}" loading="lazy" decoding="async" onerror="this.style.display='none'">
-          <span class="idx">ЛОТ №${lot.id}</span>
+          
           ${isOwned ? '<span class="owned-badge">МОЙ ЛОТ</span>' : `<span class="price-tag">${fmt(lot.price)} ₽</span>`}
         </div>
         <div class="info">
@@ -1010,7 +1077,7 @@ button:not(:disabled):active,#nav .nav-item:active{transform:scale(.94);}.card:a
     const sheet = $("modalSheet");
     sheet.innerHTML = `
       <div class="big-photo ${colorFor(lot.name)}"><img src="${IMAGES[lot.img]}" alt="${lot.name}" loading="eager" decoding="async" onerror="this.style.display='none'"></div>
-      <div class="eyebrow">43CLASS · ЛОТ №${lot.id}</div><h3></h3>
+      <div class="eyebrow">43CLASS · РЫНОК</div><h3></h3>
       <div class="row"><span>Продавец</span><b class="seller-name"></b></div>
       <div class="row"><span>Состояние</span><b>${isOwned ? "Уже в коллекции" : "Доступен"}</b></div>
       <div class="row"><span>Цена</span><b class="lot-price" style="color:var(--av-green)">${fmt(lot.price)} ₽</b></div>
@@ -1038,6 +1105,7 @@ button:not(:disabled):active,#nav .nav-item:active{transform:scale(.94);}.card:a
     try {
       S.balance = Math.max(0, Number(S.balance) - Number(lot.price));
       S.owned.add(lot.id);
+      S.costs[lot.id]=lot.price;
       S.cooldowns[lot.id] = Date.now() + 30000;
       updateWallet(); updateProfile(); renderFeed(); renderProfileInv(); saveGameState();
       toast(`Куплено: ${lot.name}`, "green");
@@ -1054,7 +1122,7 @@ button:not(:disabled):active,#nav .nav-item:active{transform:scale(.94);}.card:a
         }, 4000 + Math.random() * 4000);
       }
       saveGameState();
-      checkClassCollection();
+
       if(S.activeChat === lot.seller) { renderChatMessages(); renderChatActions(); }
       return true;
     } catch (error) {
@@ -1067,6 +1135,7 @@ button:not(:disabled):active,#nav .nav-item:active{transform:scale(.94);}.card:a
   function sellLot(id, isBuyback){
     const lot = LOT_DATA.find(l => l.id === id);
     if(!lot || !S.owned.has(id)) return;
+    if((S.cooldowns[id]||0)>Date.now()){toast("Продажа пока недоступна", "red");return;}
 
     let price;
     if(isBuyback){
@@ -1078,16 +1147,19 @@ button:not(:disabled):active,#nav .nav-item:active{transform:scale(.94);}.card:a
       price = Math.floor(lot.price * coeff);
     }
     
+    if(!Number.isFinite(price)||price<=0) return;
     const commission = Math.floor(price * 0.08);
     const net = price - commission;
 
     S.balance += net;
+    S.tradeProfit += net - (Number(S.costs[id]) || lot.price);
+    delete S.costs[id];
     S.owned.delete(id);
     
     // Лот возвращается в продажу с новой ценой
     lot.price = Math.floor(lot.price * (1.05 + Math.random() * 0.1));
     
-    updateWallet(); updateProfile(); renderFeed(); saveGameState();
+    updateWallet(); updateProfile(); renderFeed(); renderProfileInv(); saveGameState();
     toast(`Продано: +${fmt(net)} ₽ (комиссия ${fmt(commission)})`, "blue");
     
     if(S.activeChat && S.chats[S.activeChat]) {
@@ -1096,26 +1168,19 @@ button:not(:disabled):active,#nav .nav-item:active{transform:scale(.94);}.card:a
     }
   }
 
-  function checkClassCollection(){
-    if(S.owned.size === TOTAL_LOTS && !S.classCollected){
-      S.classCollected = true;
-      setTimeout(()=>{
-        $("finalText").textContent = `Вы скупили весь класс 4.3! Остаток на счету: ${fmt(S.balance)} ₽. Вы настоящий классный руководитель.`;
-        $("final").classList.add("show");
-      }, 1500);
-    }
-  }
 
   // ---------- Work Button ----------
   $("btnWork").onclick = async () => {
+    if($("btnWork").disabled) return;
+    $("btnWork").disabled=true;
     try {
       const result = await api("work", {});
       S.lastWork = Date.now();
-      S.balance = result.balance;
+      S.balance += 300;
       updateWallet(); updateProfile(); saveGameState();
       toast("+300 ₽ за подработку", "green");
       loadLeaderboard();
-    } catch (e) { toast(e.message, "red"); }
+    } catch (e) { toast(e.message, "red"); } finally { $("btnWork").disabled=false; }
   };
 
   // ---------- Chat UI ----------
@@ -1125,13 +1190,9 @@ button:not(:disabled):active,#nav .nav-item:active{transform:scale(.94);}.card:a
     Object.keys(S.chats).forEach(botName => {
       const chat = S.chats[botName];
       const last = chat[chat.length - 1];
-      const botLot = LOT_DATA.find(l => l.seller === botName);
       const item = document.createElement("div");
       item.className = "chat-item";
-      item.innerHTML = `<div class="c-av ${colorFor(botName)}"></div><div class="c-info"><div class="c-name"></div><div class="c-last"></div></div>${chat.some(m => m.who === "bot" && !m.read) ? '<div class="c-dot"></div>' : ''}`;
-      const avatar = item.querySelector(".c-av");
-      if (botLot) { const image = document.createElement("img"); image.src = IMAGES[botLot.img]; image.alt = ""; image.loading = "lazy"; image.onerror = () => image.remove(); avatar.appendChild(image); }
-      else avatar.textContent = botName.charAt(0);
+      item.innerHTML = `<div class="c-info"><div class="c-name"></div><div class="c-last"></div></div>${chat.some(m => m.who === "bot" && !m.read) ? '<div class="c-dot"></div>' : ''}`;
       item.querySelector(".c-name").textContent = botName;
       item.querySelector(".c-last").textContent = last ? last.text : "Нет сообщений";
       item.onclick = () => openChat(botName);
@@ -1141,14 +1202,12 @@ button:not(:disabled):active,#nav .nav-item:active{transform:scale(.94);}.card:a
 
   function openChat(botName){
     S.activeChat = botName;
+    $("chat-page").classList.add("chat-open");
+    $("chat-page").scrollTop=0;
     $("chat-list").style.display = "none";
     $("chat-view").classList.add("active");
     $("chName").textContent = botName;
     
-    const botLot = LOT_DATA.find(l => l.seller === botName);
-    const av = $("chAv");
-    av.className = "c-av " + colorFor(botName);
-    av.innerHTML = botLot ? `<img src="${IMAGES[botLot.img]}" onerror="this.style.display='none'">` : botName.charAt(0);
     
     // Mark read
     S.chats[botName].forEach(m => m.read = true);
@@ -1159,6 +1218,7 @@ button:not(:disabled):active,#nav .nav-item:active{transform:scale(.94);}.card:a
 
   window.closeChat = () => {
     S.activeChat = null;
+    $("chat-page").classList.remove("chat-open");
     $("chat-view").classList.remove("active");
     $("chat-list").style.display = "block";
     renderChatList();
@@ -1184,19 +1244,23 @@ button:not(:disabled):active,#nav .nav-item:active{transform:scale(.94);}.card:a
     } else {
       chat.push({who:"bot",text:"Принял сообщение. Давай обсудим цену — напиши сумму предложения, например: 850 ₽."});
     }
-    renderChatMessages(); renderChatActions(); renderChatList(); saveGameState();
+    renderChatMessages(); renderChatActions(); saveGameState();
   };
 
   function renderChatMessages(){
     if(!S.activeChat) return;
     const box = $("chat-messages");
     box.innerHTML = "";
-    S.chats[S.activeChat].forEach(m => {
+    const chat=S.chats[S.activeChat];
+    if(chat.length>100) chat.splice(0,chat.length-100);
+    const fragment=document.createDocumentFragment();
+    chat.forEach(m => {
       const b = document.createElement("div");
       b.className = "bubble " + m.who;
       b.textContent = m.text;
-      box.appendChild(b);
+      fragment.appendChild(b);
     });
+    box.appendChild(fragment);
     box.scrollTop = box.scrollHeight;
   }
 
@@ -1250,7 +1314,7 @@ button:not(:disabled):active,#nav .nav-item:active{transform:scale(.94);}.card:a
     const box = $("owned-list");
     box.innerHTML = "";
     if(S.owned.size === 0){
-      box.innerHTML = '<p style="grid-column:1/-1;text-align:center;color:var(--av-muted);font-size:13px;padding:20px;">Пока пусто. Купи кого-нибудь.</p>';
+      box.innerHTML = '<p style="grid-column:1/-1;text-align:center;color:var(--av-muted);font-size:13px;padding:20px;">Пока пусто. Выбери любой лот.</p>';
       return;
     }
     S.owned.forEach(id => {
@@ -1260,7 +1324,7 @@ button:not(:disabled):active,#nav .nav-item:active{transform:scale(.94);}.card:a
       card.className = "owned-card";
       card.innerHTML = `
         <div class="photo ${colorFor(lot.name)}">
-          <img src="${IMAGES[lot.img]}" onerror="this.style.display='none'">
+          <img src="${IMAGES[lot.img]}" loading="lazy" decoding="async" onerror="this.style.display='none'">
         </div>
         <div class="info">
           <div class="name">${lot.name}</div>
@@ -1289,7 +1353,8 @@ button:not(:disabled):active,#nav .nav-item:active{transform:scale(.94);}.card:a
       updateProfile();
     }
     if(pageId === "chat-page") {
-      renderChatList();
+      $("chat-page").classList.toggle("chat-open",Boolean(S.activeChat));
+      if(!S.activeChat) renderChatList();
       if(S.activeChat) {
         $("chat-list").style.display = "none";
         $("chat-view").classList.add("active");
@@ -1302,7 +1367,8 @@ button:not(:disabled):active,#nav .nav-item:active{transform:scale(.94);}.card:a
 
 
   // Search and filter controls
-  $("lotSearch").addEventListener("input", renderFeed);
+  let searchTimer;
+  $("lotSearch").addEventListener("input",()=>{clearTimeout(searchTimer);searchTimer=setTimeout(renderFeed,100);});
   $("filterRow").addEventListener("click", event => {
     const button = event.target.closest("[data-filter]");
     if (!button) return;
@@ -1348,14 +1414,14 @@ button:not(:disabled):active,#nav .nav-item:active{transform:scale(.94);}.card:a
     document.querySelectorAll("[data-sell-id]").forEach(button => {
       const id = Number(button.dataset.sellId);
       const left = Math.max(0, Math.ceil(((S.cooldowns[id] || 0) - Date.now()) / 1000));
-      button.disabled = left > 0;
-      button.textContent = left > 0 ? `Продать · ${left} с` : "Продать";
+      if(button.disabled !== (left>0)) button.disabled=left>0;
+      const label=left>0?`Продать · ${left} с`:"Продать"; if(button.textContent.trim()!==label) button.textContent=label;
     });
     document.querySelectorAll("[data-chat-sell]").forEach(button => {
       const id = Number(button.dataset.chatSell);
       const left = Math.max(0, Math.ceil(((S.cooldowns[id] || 0) - Date.now()) / 1000));
-      button.disabled = left > 0;
-      button.textContent = left > 0 ? `Продать · ${left} с` : "Продать на рынке";
+      if(button.disabled !== (left>0)) button.disabled=left>0;
+      const label=left>0?`Продать · ${left} с`:"Продать на рынке"; if(button.textContent.trim()!==label) button.textContent=label;
     });
   }, 1000);
 
