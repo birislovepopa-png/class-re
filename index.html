@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
 <meta name="theme-color" content="#101522">
 <title>avito — 4.3 Флиппер</title>
 <style>
@@ -357,6 +357,111 @@
   body.light-mode #final p { color:#71809a; }
   @media (prefers-reduced-motion: reduce) { *,*::before,*::after { animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important; } }
 
+
+  /* 43CLASS visual refresh — responsive glass surfaces and editorial marketplace cards */
+  :root { --glass-line:rgba(255,255,255,.13); --glass-hi:rgba(255,255,255,.075); --ease:cubic-bezier(.2,.8,.2,1); }
+  * { -webkit-tap-highlight-color:transparent; }
+  button,input { font:inherit; }
+  button { touch-action:manipulation; }
+  #screen { isolation:isolate; }
+  #screen::before { content:""; position:absolute; pointer-events:none; z-index:0; inset:0; opacity:.55; background:radial-gradient(ellipse at 82% 10%,rgba(103,143,255,.15),transparent 33%),radial-gradient(ellipse at 4% 72%,rgba(98,86,220,.10),transparent 34%); }
+  #statusbar,#header,#main,#nav,#toast,#modal,#final,#authGate { position:relative; }
+  #header { min-height:68px; padding-left:19px; padding-right:16px; }
+  #header .logo { line-height:1.04; }
+  #header .logo small { margin-top:4px; }
+  .theme-toggle { display:grid;place-items:center; flex:0 0 38px;width:38px;height:38px;border-radius:14px;font-size:0; }
+  .theme-toggle::before { content:""; width:16px;height:16px;border:1.8px solid currentColor;border-radius:50%;box-shadow:inset -6px -2px 0 -3px currentColor;transition:transform .35s var(--ease); }
+  .theme-toggle:active::before { transform:rotate(-25deg) scale(.9); }
+  .wallet { min-height:38px; border-radius:15px!important; padding:8px 12px!important; font-variant-numeric:tabular-nums; }
+  #main { min-height:0; }
+  .page { overscroll-behavior:contain; scroll-behavior:smooth; }
+  #feed .topbar { padding:22px 17px 8px; }
+  .feed-heading { display:flex;align-items:center;justify-content:space-between;gap:12px; }
+  .eyebrow { color:#91a9d2;font-size:9px;font-weight:850;letter-spacing:2.1px;margin-bottom:7px; }
+  #feed .topbar h1 { font-size:29px;letter-spacing:-1.15px;line-height:1.05; }
+  #feed .topbar p { font-size:12px;color:#91a0b9;margin-top:7px; }
+  .hero-mark { width:68px;height:68px;flex:0 0 68px;border-radius:23px;background:linear-gradient(145deg,rgba(135,174,255,.18),rgba(120,98,230,.08));border:1px solid rgba(255,255,255,.12);display:grid;place-items:center;box-shadow:inset 0 1px rgba(255,255,255,.12),0 12px 30px rgba(0,0,0,.12); }
+  .hero-mark svg { width:61px;height:61px; }
+  .search-wrap { display:flex;align-items:center;gap:10px;height:46px;padding:0 14px;margin-top:16px;border:1px solid rgba(255,255,255,.11);border-radius:16px;background:rgba(255,255,255,.065);box-shadow:inset 0 1px rgba(255,255,255,.05); }
+  .search-wrap svg { width:18px;height:18px;fill:none;stroke:#9aaccb;stroke-width:1.8;stroke-linecap:round; }
+  .search-wrap input { width:100%;min-width:0;background:transparent;border:0;outline:0;color:#f2f6ff;font-size:13px; }
+  .search-wrap input::placeholder { color:#7f8da7; }
+  .filter-row { display:flex;gap:8px;overflow-x:auto;padding:12px 0 5px;scrollbar-width:none; }
+  .filter-row::-webkit-scrollbar { display:none; }
+  .filter-chip { flex:0 0 auto;padding:8px 13px;border:1px solid rgba(255,255,255,.11);border-radius:99px;background:rgba(255,255,255,.055);color:#9eacc4;font-size:11px;font-weight:750; }
+  .filter-chip.active { color:#f5f8ff;background:linear-gradient(135deg,rgba(91,145,255,.32),rgba(116,98,230,.24));border-color:rgba(135,170,255,.38);box-shadow:inset 0 1px rgba(255,255,255,.12); }
+  #grid { grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;padding:10px 14px calc(28px + env(safe-area-inset-bottom)); }
+  .card { min-width:0;border-radius:21px;overflow:hidden;transition:transform .28s var(--ease),border-color .28s,box-shadow .28s; }
+  .card:active { transform:scale(.975); }
+  .card .photo { height:auto;aspect-ratio: .83;min-height:0;overflow:hidden;background:linear-gradient(145deg,#263a5d,#111b2d); }
+  .card .photo::after { content:"";position:absolute;inset:35% 0 0;background:linear-gradient(180deg,transparent,rgba(4,9,19,.58));z-index:1;pointer-events:none; }
+  .card .photo img { object-fit:cover;object-position:center 25%;transition:transform .55s var(--ease),filter .35s; }
+  .card:hover .photo img { transform:scale(1.055); }
+  .card .photo .idx { z-index:3;top:10px;left:10px;padding:5px 8px;background:rgba(7,13,25,.54);border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(14px);border-radius:9px;font-size:9px;letter-spacing:.7px; }
+  .card .photo .price-tag { z-index:3;left:10px;bottom:10px;padding:6px 10px;border-radius:10px;background:rgba(8,15,28,.72);font-size:12px;backdrop-filter:blur(16px); }
+  .card .owned-badge { z-index:3;top:10px;right:10px;background:rgba(53,205,158,.88);border:1px solid rgba(255,255,255,.35);backdrop-filter:blur(12px); }
+  .card .info { padding:11px 11px 12px;gap:3px; }
+  .card .name { color:#f4f7ff;font-size:13px;line-height:1.25;white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;min-height:32px; }
+  .card .sub { font-size:10px;color:#8f9db6; }
+  .card .footer { padding-top:9px;gap:6px;align-items:center; }
+  .card .price { font-size:14px;white-space:nowrap; }
+  .card .btn-buy { padding:8px 10px;min-height:34px;border-radius:11px;font-size:11px;white-space:nowrap; }
+  .card .btn-buy:disabled { opacity:.55; }
+  .prof-head { margin:13px 14px 0;padding:16px;border:1px solid var(--glass-line);border-radius:23px;background:linear-gradient(135deg,rgba(255,255,255,.09),rgba(255,255,255,.025));box-shadow:inset 0 1px rgba(255,255,255,.08),0 12px 30px rgba(0,0,0,.12); }
+  .prof-av { border:2px solid rgba(255,255,255,.28);box-shadow:0 8px 22px rgba(60,108,210,.25); }
+  .prof-stats { gap:12px;flex-wrap:wrap; }
+  .prof-stats .st { font-size:10px; }
+  .prof-stats .st b { font-size:15px;margin-top:3px; }
+  .section-title { padding:20px 17px 10px; }
+  #owned-list { gap:12px;padding:0 14px 18px; }
+  .owned-card { border-radius:19px; }
+  .owned-card .photo { height:auto;aspect-ratio:1/1; }
+  .owned-card .photo img { object-fit:cover; }
+  .owned-card .info { padding:10px; }
+  .owned-card .btn-sell { min-height:36px;border-radius:11px; }
+  .btn-work { display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;border-style:solid;margin-top:12px; }
+  .auth-symbol { font-size:21px;font-weight:900;letter-spacing:-1px; }
+  .empty-state { grid-column:1/-1;padding:34px 18px;text-align:center;color:#8f9db6;font-size:13px;border:1px dashed rgba(255,255,255,.15);border-radius:18px;background:rgba(255,255,255,.035); }
+  .owned-mark { color:#55d7aa;font-weight:900;font-size:17px; }
+  .work-icon { width:23px;height:23px;display:grid;place-items:center;border-radius:8px;background:rgba(112,157,255,.2);font-size:16px; }
+  .work-reward { color:#75ddb7;font-weight:850; }
+  #nav { height:calc(68px + env(safe-area-inset-bottom));flex-basis:calc(68px + env(safe-area-inset-bottom));padding:6px 5px calc(7px + env(safe-area-inset-bottom)); }
+  #nav .nav-item { gap:4px;font-size:10px;letter-spacing:.1px; }
+  #nav .nav-item .ic { width:25px;height:24px;display:grid;place-items:center; }
+  #nav .nav-item .ic svg { width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round; }
+  #nav .nav-item.active { position:relative; }
+  #nav .nav-item.active::before { content:"";position:absolute;top:0;width:34px;height:3px;border-radius:9px;background:linear-gradient(90deg,#69a5ff,#9a83ff);box-shadow:0 0 12px rgba(112,151,255,.55); }
+  #modal { align-items:flex-end; }
+  #modal .sheet { max-height:min(88%,760px);padding:16px 18px calc(22px + env(safe-area-inset-bottom));border-radius:28px 28px 0 0; }
+  #modal .sheet::before { content:"";display:block;width:38px;height:4px;border-radius:9px;background:rgba(160,177,205,.38);margin:0 auto 15px; }
+  #modal .sheet .big-photo { height:auto;aspect-ratio:1.22;border-radius:20px;margin-bottom:16px;background:#1a2942; }
+  #modal .sheet .big-photo img { object-fit:cover; }
+  #modal .sheet h3 { font-size:21px;letter-spacing:-.4px; }
+  #modal .sheet .actions button { min-height:46px;border-radius:14px;touch-action:manipulation; }
+  #chat-view { min-height:0; }
+  #chat-messages { overscroll-behavior:contain; }
+  #chat-compose { padding-bottom:calc(10px + env(safe-area-inset-bottom)); }
+  #chat-compose input { min-height:44px;font-size:16px; }
+  #chat-compose button { flex:0 0 44px;min-height:44px;touch-action:manipulation; }
+  #chat-actions { padding-bottom:calc(10px + env(safe-area-inset-bottom)); }
+  #chat-actions button { min-height:42px;border-radius:12px; }
+  .bubble { padding:10px 13px;border-radius:17px;font-size:13px; }
+  .rank-row { border-radius:17px; }
+  .trophy { width:78px;height:78px;display:grid;place-items:center;border-radius:26px;background:linear-gradient(145deg,rgba(107,158,255,.22),rgba(123,101,235,.16));color:#9dbdff;margin-bottom:18px; }
+  .trophy svg { width:52px;height:52px; }
+  #toast { max-width:calc(100% - 34px);white-space:normal;text-align:center; }
+  @media (max-width:380px) { #grid { gap:9px;padding-left:10px;padding-right:10px; } .card .info { padding:9px; } .card .btn-buy { padding:7px 8px; } #feed .topbar h1 { font-size:26px; } }
+  @media (min-width:600px) { #grid { grid-template-columns:repeat(3,minmax(0,1fr)); } }
+  @media (prefers-reduced-motion:reduce) { .card,.card .photo img { transition:none!important; } }
+  body.light-mode .search-wrap { background:rgba(255,255,255,.8);border-color:rgba(70,95,135,.13); }
+  body.light-mode .search-wrap input { color:#172033; }
+  body.light-mode .filter-chip { color:#62718a;background:rgba(255,255,255,.68);border-color:rgba(70,95,135,.14); }
+  body.light-mode .filter-chip.active { color:#235fc4;background:rgba(78,133,240,.13);border-color:rgba(78,133,240,.25); }
+  body.light-mode .card .name { color:#172033; }
+  body.light-mode .card .sub { color:#7c8aa2; }
+  body.light-mode .prof-head { background:rgba(255,255,255,.7);border-color:rgba(90,115,155,.14); }
+  @media (max-width:500px) { #phone { min-height:100dvh;height:100dvh; } #screen { min-height:0; } #statusbar { padding-top:max(2px,env(safe-area-inset-top)); } }
+
 </style>
 </head>
 <body>
@@ -376,7 +481,7 @@
 
       <div id="header">
         <div class="logo">avito<span>.</span><small> 4.3 Флиппер</small></div>
-        <button id="themeToggle" class="theme-toggle" type="button" aria-label="Переключить тему" onclick="toggleTheme()">☾</button>
+        <button id="themeToggle" class="theme-toggle" type="button" aria-label="Переключить тему" onclick="toggleTheme()"> </button>
         <div class="wallet" id="walletDisplay">
           <span class="coin">₽</span> <span id="balanceText">10 000</span>
         </div>
@@ -385,8 +490,9 @@
       <div id="main">
         <div id="feed" class="page active">
           <div class="topbar">
-            <h1>4.3 Флиппер</h1>
-            <p>Маркет класса: выбирай лоты, договаривайся о цене и собирай коллекцию.</p>
+            <div class="feed-heading"><div><div class="eyebrow">43CLASS MARKET</div><h1>4.3 Флиппер</h1><p>Коллекция начинается с одного лота.</p></div><div class="hero-mark" aria-hidden="true"><svg viewBox="0 0 80 80"><defs><linearGradient id="orb" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#9bc4ff"/><stop offset="1" stop-color="#7765ed"/></linearGradient></defs><circle cx="40" cy="40" r="34" fill="url(#orb)" opacity=".22"/><path d="M23 49 40 18l17 31-17 13z" fill="none" stroke="url(#orb)" stroke-width="3" stroke-linejoin="round"/><path d="m31 43 9-17 9 17-9 7z" fill="url(#orb)" opacity=".8"/></svg></div></div>
+            <div class="search-wrap"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5"/></svg><input id="lotSearch" type="search" placeholder="Найти персонажа или продавца" autocomplete="off"></div>
+            <div class="filter-row" id="filterRow"><button class="filter-chip active" type="button" data-filter="all">Все лоты</button><button class="filter-chip" type="button" data-filter="available">Доступные</button><button class="filter-chip" type="button" data-filter="owned">Мои покупки</button></div>
           </div>
           <div id="grid"></div>
         </div>
@@ -405,19 +511,19 @@
           </div>
           <div class="section-title">Мой инвентарь <span class="count" id="invCount">0</span></div>
           <div id="owned-list"></div>
-          <button class="btn-work" id="btnWork">💼 Подработка (+300 ₽)</button>
+          <button class="btn-work" id="btnWork"><span class="work-icon" aria-hidden="true">↗</span> Подработка <span class="work-reward">+300 ₽</span></button>
           <p style="text-align:center;font-size:11px;color:var(--av-muted);margin-bottom:20px;">Демо-маркет. Все лоты и персонажи вымышлены.</p>
         </div>
 
         <div id="leaderboard" class="page">
-          <div class="topbar"><h1>🏆 Рейтинг класса</h1><p>Кто больше заработал за подработки</p></div>
+          <div class="topbar"><div class="eyebrow">COMMUNITY</div><h1>Рейтинг класса</h1><p>Кто больше заработал за подработки</p></div>
           <div id="leaderRows"></div>
           <div id="leaderStatus">Подключаем рейтинг…</div>
           <button id="leaderRefresh" onclick="loadLeaderboard()">Обновить рейтинг</button>
         </div>
 
         <div id="chat-page" class="page">
-          <div class="topbar"><h1>Сообщения</h1><p>Обсуждай лоты и торгуйся с продавцами</p></div><div id="chat-list"></div>
+          <div class="topbar"><div class="eyebrow">MESSAGES</div><h1>Сообщения</h1><p>Демо-диалоги продавцов. Переписка хранится на этом устройстве.</p></div><div id="chat-list"></div>
           <div id="chat-view">
             <div id="chat-header">
               <span class="back" onclick="closeChat()">‹</span>
@@ -433,16 +539,16 @@
 
       <div id="nav">
         <div class="nav-item active" data-page="feed" onclick="switchPage('feed')">
-          <span class="ic">🏷️</span><span>Лоты</span>
+          <span class="ic"><svg viewBox="0 0 24 24"><path d="M3 12V5a2 2 0 0 1 2-2h7l9 9-9 9-9-9Z"/><circle cx="8" cy="8" r="1"/></svg></span><span>Лоты</span>
         </div>
         <div class="nav-item" data-page="profile" onclick="switchPage('profile')">
-          <span class="ic">👤</span><span>Профиль</span>
+          <span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M4.5 21a7.5 7.5 0 0 1 15 0"/></svg></span><span>Профиль</span>
         </div>
         <div class="nav-item" data-page="leaderboard" onclick="switchPage('leaderboard')">
-          <span class="ic">🏆</span><span>Рейтинг</span>
+          <span class="ic"><svg viewBox="0 0 24 24"><path d="M8 4h8v4a4 4 0 0 1-8 0V4ZM8 6H4v2a4 4 0 0 0 4 4m8-6h4v2a4 4 0 0 1-4 4m-4 0v5m-4 3h8m-7-3h6"/></svg></span><span>Рейтинг</span>
         </div>
         <div class="nav-item" data-page="chat-page" onclick="switchPage('chat-page')">
-          <span class="ic">💬</span><span>Чат</span>
+          <span class="ic"><svg viewBox="0 0 24 24"><path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5H6l-3 2v-6.5A7.5 7.5 0 1 1 20 11.5Z"/><path d="M8 11h8m-8 3h5"/></svg></span><span>Чат</span>
         </div>
       </div>
 
@@ -453,14 +559,14 @@
       </div>
 
       <div id="final">
-        <div class="trophy">🏆</div>
+        <div class="trophy"><svg viewBox="0 0 64 64"><path d="M19 9h26v12a13 13 0 0 1-26 0V9Zm0 5H8v6a13 13 0 0 0 12 13m25-19h11v6a13 13 0 0 1-12 13M32 34v13m-11 8h22M23 47h18" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
         <h1>Класс собран!</h1>
         <p id="finalText"></p>
         <button onclick="location.reload()">Играть заново</button>
       </div>
       <div id="authGate">
         <div id="authCard">
-          <div class="auth-mark">43</div>
+          <div class="auth-mark"><span class="auth-symbol">43</span></div>
           <h2>avito · 4.3 Флиппер</h2>
           <p>Торговая площадка класса. Создай профиль, чтобы сохранять прогресс и участвовать в общем рейтинге.</p>
           <form id="authForm">
@@ -557,7 +663,7 @@
       rows.innerHTML = "";
       data.players.forEach((player, index) => {
         const row = document.createElement("div"); row.className = "rank-row";
-        const medal = ["🥇","🥈","🥉"][index] || (index + 1);
+        const medal = String(index + 1).padStart(2, "0");
         row.innerHTML = `<div class="rank-no">${medal}</div><div class="rank-name"></div><div class="rank-earned">${fmt(player.earned)} ₽</div>`;
         row.querySelector(".rank-name").textContent = player.name;
         rows.appendChild(row);
@@ -585,28 +691,29 @@
   function fmt(n){ return n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, " "); }
   const stateKey = () => "class_market_state_43_" + (currentUser?.device_id || deviceId);
   function saveGameState(){
-    try { localStorage.setItem(stateKey(), JSON.stringify({balance:S.balance, owned:[...S.owned], prices:LOT_DATA.map(x=>[x.id,x.price]), chats:S.chats})); } catch(e) {}
+    try { localStorage.setItem(stateKey(), JSON.stringify({balance:S.balance, owned:[...S.owned], prices:LOT_DATA.map(x=>[x.id,x.price]), chats:S.chats, cooldowns:S.cooldowns})); } catch(e) {}
   }
   function loadGameState(){
     try {
       const saved=JSON.parse(localStorage.getItem(stateKey())||"null"); if(!saved) return;
       if(Array.isArray(saved.owned)) S.owned=new Set(saved.owned.filter(id=>LOT_DATA.some(l=>l.id===id)));
       if(Array.isArray(saved.prices)) saved.prices.forEach(([id,price])=>{const lot=LOT_DATA.find(l=>l.id===id);if(lot&&Number.isFinite(Number(price)))lot.price=Number(price);});
-      if(saved.chats && typeof saved.chats==="object") Object.keys(S.chats).forEach(k=>{if(Array.isArray(saved.chats[k]))S.chats[k]=saved.chats[k].slice(-100);});
+      if(saved.chats && typeof saved.chats==="object") Object.keys(saved.chats).forEach(k=>{if(Array.isArray(saved.chats[k]) && S.chats[k]) S.chats[k]=saved.chats[k].slice(-100);});
+      if(saved.cooldowns && typeof saved.cooldowns==="object") S.cooldowns=saved.cooldowns;
       if(Number.isFinite(Number(saved.balance))) S.balance=Number(saved.balance);
     } catch(e) {}
   }
+  const $ = id => document.getElementById(id);
   window.toggleTheme = () => {
     document.body.classList.toggle("light-mode");
     const light=document.body.classList.contains("light-mode");
     localStorage.setItem("class_market_theme_43", light?"light":"dark");
-    $("themeToggle").textContent=light?"☾":"☀";
+    $("themeToggle").textContent="";
     document.querySelector('meta[name="theme-color"]').content=light?"#f4f7fc":"#101522";
   };
-  if(localStorage.getItem("class_market_theme_43")==="light"){document.body.classList.add("light-mode");$("themeToggle").textContent="☾";}
+  if(localStorage.getItem("class_market_theme_43")==="light"){document.body.classList.add("light-mode");}
 
 
-  const $ = id => document.getElementById(id);
   const toast = (msg, type) => {
     const t = $("toast");
     t.textContent = msg;
@@ -649,30 +756,44 @@
   }
 
   // ---------- Feed ----------
+  let activeFilter = "all";
   function renderFeed(){
     const grid = $("grid");
+    const query = ($("lotSearch")?.value || "").trim().toLocaleLowerCase("ru");
     grid.innerHTML = "";
-    LOT_DATA.forEach(lot => {
+    const visibleLots = LOT_DATA.filter(lot => {
+      const owned = S.owned.has(lot.id);
+      const matchesFilter = activeFilter === "all" || (activeFilter === "available" && !owned) || (activeFilter === "owned" && owned);
+      const matchesQuery = !query || (lot.name + " " + lot.seller + " " + lot.id).toLocaleLowerCase("ru").includes(query);
+      return matchesFilter && matchesQuery;
+    });
+    if (!visibleLots.length) {
+      const empty = document.createElement("div"); empty.className = "empty-state";
+      empty.textContent = "Ничего не найдено. Попробуй изменить запрос."; grid.appendChild(empty); return;
+    }
+    visibleLots.forEach(lot => {
       const isOwned = S.owned.has(lot.id);
-      const card = document.createElement("div");
+      const card = document.createElement("article");
       card.className = "card" + (isOwned ? " owned" : "");
       card.innerHTML = `
         <div class="photo ${colorFor(lot.name)}">
-          <img src="${IMAGES[lot.img]}" alt="${lot.name}" onerror="this.style.display='none'">
-          <span class="idx">#${lot.id}</span>
-          ${isOwned ? '<span class="owned-badge">МОЙ</span>' : ''}
-          ${!isOwned ? `<span class="price-tag">${fmt(lot.price)} ₽</span>` : ''}
+          <img src="${IMAGES[lot.img]}" alt="${lot.name}" loading="lazy" decoding="async" onerror="this.style.display='none'">
+          <span class="idx">ЛОТ №${lot.id}</span>
+          ${isOwned ? '<span class="owned-badge">МОЙ ЛОТ</span>' : `<span class="price-tag">${fmt(lot.price)} ₽</span>`}
         </div>
         <div class="info">
-          <div class="name">${lot.name}</div>
-          <div class="sub">${lot.seller}</div>
+          <div class="name"></div>
+          <div class="sub"></div>
           <div class="footer">
-            <div class="price">${isOwned ? "Куплено" : fmt(lot.price)}${!isOwned ? '<span class="cur">₽</span>' : ''}</div>
-            ${!isOwned ? `<button class="btn-buy" onclick="event.stopPropagation(); buyLot(${lot.id})">Купить</button>` : ''}
+            <div class="price">${isOwned ? "В коллекции" : fmt(lot.price) + '<span class="cur"> ₽</span>'}</div>
+            ${!isOwned ? '<button class="btn-buy" type="button">Купить</button>' : '<span class="owned-mark">✓</span>'}
           </div>
-        </div>
-      `;
-      card.onclick = () => openLotModal(lot);
+        </div>`;
+      card.querySelector(".name").textContent = lot.name;
+      card.querySelector(".sub").textContent = "Продавец · " + lot.seller;
+      const buyButton = card.querySelector(".btn-buy");
+      if (buyButton) buyButton.addEventListener("click", event => { event.preventDefault(); event.stopPropagation(); buyLot(lot.id); });
+      card.addEventListener("click", () => openLotModal(lot));
       grid.appendChild(card);
     });
   }
@@ -681,55 +802,61 @@
   function openLotModal(lot){
     const isOwned = S.owned.has(lot.id);
     const canAfford = S.balance >= lot.price;
-    $("modalSheet").innerHTML = `
-      <div class="big-photo ${colorFor(lot.name)}">
-        <img src="${IMAGES[lot.img]}" alt="${lot.name}" onerror="this.style.display='none'">
-      </div>
-      <h3>${lot.name}</h3>
-      <div class="row"><span>Продавец</span><b>${lot.seller}</b></div>
-      <div class="row"><span>Индекс</span><b>#${lot.id}</b></div>
-      <div class="row"><span>Цена</span><b style="color:var(--av-green)">${fmt(lot.price)} ₽</b></div>
+    const sheet = $("modalSheet");
+    sheet.innerHTML = `
+      <div class="big-photo ${colorFor(lot.name)}"><img src="${IMAGES[lot.img]}" alt="${lot.name}" loading="eager" decoding="async" onerror="this.style.display='none'"></div>
+      <div class="eyebrow">43CLASS · ЛОТ №${lot.id}</div><h3></h3>
+      <div class="row"><span>Продавец</span><b class="seller-name"></b></div>
+      <div class="row"><span>Состояние</span><b>${isOwned ? "Уже в коллекции" : "Доступен"}</b></div>
+      <div class="row"><span>Цена</span><b class="lot-price" style="color:var(--av-green)">${fmt(lot.price)} ₽</b></div>
       <div class="actions">
-        <button class="secondary" onclick="closeModal()">Закрыть</button>
-        <button class="primary" ${isOwned || !canAfford ? 'disabled' : ''} onclick="buyLot(${lot.id}); closeModal();">
-          ${isOwned ? 'Уже куплен' : (canAfford ? 'Купить' : 'Не хватает')}
-        </button>
-      </div>
-    `;
+        <button class="secondary modal-chat" type="button">Написать продавцу</button>
+        <button class="primary modal-buy" type="button" ${isOwned || !canAfford ? 'disabled' : ''}>${isOwned ? 'Уже куплен' : (canAfford ? 'Купить' : 'Не хватает')}</button>
+      </div>`;
+    sheet.querySelector("h3").textContent = lot.name;
+    sheet.querySelector(".seller-name").textContent = lot.seller;
+    sheet.querySelector(".modal-chat").addEventListener("click", () => { closeModal(); switchPage("chat-page"); openChat(lot.seller); });
+    sheet.querySelector(".modal-buy").addEventListener("click", () => { if (buyLot(lot.id)) closeModal(); });
     $("modal").classList.add("show");
   }
+
   function closeModal(){ $("modal").classList.remove("show"); }
 
   // ---------- Buy/Sell Logic ----------
+  const purchaseLocks = new Set();
   function buyLot(id){
-    const lot = LOT_DATA.find(l => l.id === id);
-    if(!lot || S.owned.has(id)) return;
-    if(S.balance < lot.price) { toast("Недостаточно средств", "red"); return; }
-
-    S.balance -= lot.price;
-    S.owned.add(id);
-    
-    // Устанавливаем кулдаун продажи
-    S.cooldowns[id] = Date.now() + 30000;
-
-    updateWallet(); updateProfile(); renderFeed(); saveGameState();
-    toast(`Куплено: ${lot.name}`, "green");
-
-    // Бот пишет в чат
-    const chat = S.chats[lot.seller];
-    chat.push({ who: "bot", text: `Спасибо за покупку! Оформил ${lot.name}. Ну как, доволен?` });
-    
-    // Рандомный оффер на выкуп
-    if(Math.random() > 0.5){
-      setTimeout(() => {
+    const lot = LOT_DATA.find(l => l.id === Number(id));
+    if(!lot || S.owned.has(lot.id) || purchaseLocks.has(lot.id)) return false;
+    if(!currentUser) { toast("Сначала войди в профиль", "red"); return false; }
+    if(S.balance < lot.price) { toast("Недостаточно средств", "red"); return false; }
+    purchaseLocks.add(lot.id);
+    try {
+      S.balance = Math.max(0, Number(S.balance) - Number(lot.price));
+      S.owned.add(lot.id);
+      S.cooldowns[lot.id] = Date.now() + 30000;
+      updateWallet(); updateProfile(); renderFeed(); renderProfileInv(); saveGameState();
+      toast(`Куплено: ${lot.name}`, "green");
+      const chat = S.chats[lot.seller] || (S.chats[lot.seller] = []);
+      chat.push({ who: "bot", text: `Спасибо за покупку! Лот «${lot.name}» теперь у тебя.` });
+      if(Math.random() > 0.5){
         const offerPrice = Math.floor(lot.price * (1.1 + Math.random() * 0.5));
-        chat.push({ who: "bot", text: `Слушай, а может продашь обратно? Даю ${fmt(offerPrice)} ₽.` });
-        S.bots[lot.seller].buybackOffer = offerPrice;
-        if(S.activeChat === lot.seller) renderChatMessages();
-      }, 4000 + Math.random() * 4000);
-    }
-
-    checkClassCollection();
+        setTimeout(() => {
+          chat.push({ who: "bot", text: `Есть встречное предложение: могу выкупить этот лот за ${fmt(offerPrice)} ₽.` });
+          if(S.bots[lot.seller]) S.bots[lot.seller].buybackOffer = offerPrice;
+          saveGameState();
+          if(S.activeChat === lot.seller) { renderChatMessages(); renderChatActions(); }
+          renderChatList();
+        }, 4000 + Math.random() * 4000);
+      }
+      saveGameState();
+      checkClassCollection();
+      if(S.activeChat === lot.seller) { renderChatMessages(); renderChatActions(); }
+      return true;
+    } catch (error) {
+      console.error("Purchase failed", error);
+      toast("Не удалось завершить покупку. Попробуй ещё раз.", "red");
+      return false;
+    } finally { purchaseLocks.delete(lot.id); }
   }
 
   function sellLot(id, isBuyback){
@@ -796,16 +923,12 @@
       const botLot = LOT_DATA.find(l => l.seller === botName);
       const item = document.createElement("div");
       item.className = "chat-item";
-      item.innerHTML = `
-        <div class="c-av ${colorFor(botName)}">
-          ${botLot ? `<img src="${IMAGES[botLot.img]}" onerror="this.style.display='none'">` : botName.charAt(0)}
-        </div>
-        <div class="c-info">
-          <div class="c-name">${botName}</div>
-          <div class="c-last">${last ? last.text : "Нет сообщений"}</div>
-        </div>
-        ${chat.some(m => m.who === "bot" && !m.read) ? '<div class="c-dot"></div>' : ''}
-      `;
+      item.innerHTML = `<div class="c-av ${colorFor(botName)}"></div><div class="c-info"><div class="c-name"></div><div class="c-last"></div></div>${chat.some(m => m.who === "bot" && !m.read) ? '<div class="c-dot"></div>' : ''}`;
+      const avatar = item.querySelector(".c-av");
+      if (botLot) { const image = document.createElement("img"); image.src = IMAGES[botLot.img]; image.alt = ""; image.loading = "lazy"; image.onerror = () => image.remove(); avatar.appendChild(image); }
+      else avatar.textContent = botName.charAt(0);
+      item.querySelector(".c-name").textContent = botName;
+      item.querySelector(".c-last").textContent = last ? last.text : "Нет сообщений";
       item.onclick = () => openChat(botName);
       list.appendChild(item);
     });
@@ -824,6 +947,7 @@
     
     // Mark read
     S.chats[botName].forEach(m => m.read = true);
+    saveGameState();
     renderChatMessages();
     renderChatActions();
   }
@@ -895,7 +1019,8 @@
       const cdLeft = Math.ceil(((S.cooldowns[lot.id] || 0) - Date.now()) / 1000);
       const btn = document.createElement("button");
       btn.className = "btn-primary";
-      btn.textContent = cdLeft > 0 ? `Продать (кд ${cdLeft}с)` : `Продать (рынок)`;
+      btn.dataset.chatSell = String(lot.id);
+      btn.textContent = cdLeft > 0 ? `Продать · ${cdLeft} с` : `Продать на рынке`;
       btn.disabled = cdLeft > 0;
       btn.onclick = () => { sellLot(lot.id, false); renderChatActions(); };
       box.appendChild(btn);
@@ -935,11 +1060,13 @@
         <div class="info">
           <div class="name">${lot.name}</div>
           <div class="price">${fmt(lot.price)} ₽</div>
-          <button class="btn-sell" ${cdLeft > 0 ? 'disabled' : ''} onclick="sellLot(${lot.id}, false); renderProfileInv();">
-            ${cdLeft > 0 ? `Кд ${cdLeft}с` : "Продать"}
+          <button class="btn-sell" type="button" data-sell-id="${lot.id}" ${cdLeft > 0 ? 'disabled' : ''}>
+            ${cdLeft > 0 ? `Продать · ${cdLeft} с` : "Продать"}
           </button>
         </div>
       `;
+      const sellButton = card.querySelector("[data-sell-id]");
+      sellButton.addEventListener("click", () => { sellLot(lot.id, false); renderProfileInv(); });
       box.appendChild(card);
     });
   }
@@ -967,6 +1094,17 @@
       }
     }
   };
+
+
+  // Search and filter controls
+  $("lotSearch").addEventListener("input", renderFeed);
+  $("filterRow").addEventListener("click", event => {
+    const button = event.target.closest("[data-filter]");
+    if (!button) return;
+    activeFilter = button.dataset.filter;
+    document.querySelectorAll(".filter-chip").forEach(chip => chip.classList.toggle("active", chip === button));
+    renderFeed();
+  });
 
   // ---------- Init ----------
   renderFeed();
@@ -1000,10 +1138,20 @@
     }
   })();
   
-  // Update cooldowns visually every second
+  // Lightweight cooldown ticker: update labels only, never rebuild the entire screen each second.
   setInterval(()=>{
-    if($("profile").classList.contains("active")) renderProfileInv();
-    if(S.activeChat && $("chat-page").classList.contains("active")) renderChatActions();
+    document.querySelectorAll("[data-sell-id]").forEach(button => {
+      const id = Number(button.dataset.sellId);
+      const left = Math.max(0, Math.ceil(((S.cooldowns[id] || 0) - Date.now()) / 1000));
+      button.disabled = left > 0;
+      button.textContent = left > 0 ? `Продать · ${left} с` : "Продать";
+    });
+    document.querySelectorAll("[data-chat-sell]").forEach(button => {
+      const id = Number(button.dataset.chatSell);
+      const left = Math.max(0, Math.ceil(((S.cooldowns[id] || 0) - Date.now()) / 1000));
+      button.disabled = left > 0;
+      button.textContent = left > 0 ? `Продать · ${left} с` : "Продать на рынке";
+    });
   }, 1000);
 
 })();
