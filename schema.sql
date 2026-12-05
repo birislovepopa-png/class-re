@@ -1,0 +1,9 @@
+CREATE TABLE IF NOT EXISTS players (
+  device_id TEXT PRIMARY KEY,
+  name TEXT NOT NULL,
+  balance INTEGER NOT NULL DEFAULT 10000,
+  earned INTEGER NOT NULL DEFAULT 0,
+  last_work INTEGER NOT NULL DEFAULT 0,
+  created_at INTEGER NOT NULL
+);
+CREATE INDEX IF NOT EXISTS idx_players_earned ON players(earned DESC);

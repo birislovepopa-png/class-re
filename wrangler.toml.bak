@@ -1,0 +1,8 @@
+name = "class-market"
+pages_build_output_dir = "."
+compatibility_date = "2026-12-04"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "class-market-db"
+database_id = "PUT_YOUR_D1_DATABASE_ID_HERE"

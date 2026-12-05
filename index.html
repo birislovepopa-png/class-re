@@ -1,0 +1,1012 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#101522">
+<title>avito — 4.3 Флиппер</title>
+<style>
+  :root {
+    --av-bg: #ffffff;
+    --av-text: #1a1a1a;
+    --av-blue: #00aaff;
+    --av-blue-d: #0090e0;
+    --av-green: #00cc66;
+    --av-red: #ff4d4d;
+    --av-gray: #f2f4f7;
+    --av-gray-2: #e5e8ed;
+    --av-border: #e0e4ea;
+    --av-muted: #7a8699;
+    --av-shadow: 0 2px 12px rgba(0,0,0,.08);
+    --h-status: 44px;
+    --h-header: 56px;
+    --h-nav: 62px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  html, body { height: 100%; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    background: #dfe3e8; color: var(--av-text); overflow: hidden;
+    user-select: none; -webkit-user-select: none; }
+  #stage { height: 100%; display: flex; align-items: center; justify-content: center;
+    background: radial-gradient(ellipse at center, #eef1f5 0%, #d6dae0 70%); }
+  #phone { position: relative; width: 390px; height: 844px; background: #000;
+    border-radius: 46px; padding: 12px;
+    box-shadow: 0 0 0 2px #1a1f26, 0 0 0 5px #0a0d11, 0 30px 80px rgba(0,0,0,.45), inset 0 0 0 1px #2a3038;
+    display: flex; flex-direction: column; }
+  #screen { position: relative; flex: 1; background: #fff; border-radius: 38px;
+    overflow: hidden; display: flex; flex-direction: column; }
+  #notch { position: absolute; top: 0; left: 50%; transform: translateX(-50%);
+    width: 120px; height: 26px; background: #000; border-radius: 0 0 18px 18px; z-index: 50; pointer-events: none; }
+
+  /* status bar */
+  #statusbar { height: var(--h-status); flex: 0 0 var(--h-status);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 26px; font-size: 14px; font-weight: 600; color: #1a1a1a;
+    z-index: 20; background: #fff; padding-top: 6px; }
+  #statusbar .right { display: flex; align-items: center; gap: 6px; }
+  .bars { display: flex; align-items: flex-end; gap: 2px; height: 12px; }
+  .bars i { display: block; width: 3px; background: #1a1a1a; border-radius: 1px; }
+  .bars i:nth-child(1){height:4px} .bars i:nth-child(2){height:6px}
+  .bars i:nth-child(3){height:9px} .bars i:nth-child(4){height:12px}
+  #batt { width: 24px; height: 12px; border: 1.5px solid #1a1a1a; border-radius: 3px;
+    position: relative; padding: 1.5px; }
+  #batt::after { content:""; position:absolute; right:-4px; top:3px; width:2px; height:6px;
+    background:#1a1a1a; border-radius:0 1px 1px 0; }
+  #battfill { height: 100%; background: #1a1a1a; border-radius: 1px; transition: width 1s linear, background .3s; }
+
+  /* header */
+  #header { height: var(--h-header); flex: 0 0 var(--h-header);
+    display: flex; align-items: center; padding: 0 16px;
+    background: #fff; border-bottom: 1px solid var(--av-border);
+    gap: 10px; z-index: 15; }
+  #header .logo { font-size: 22px; font-weight: 800; color: var(--av-blue); letter-spacing: -.5px; }
+  #header .logo span { color: var(--av-green); }
+  #header .wallet { margin-left: auto; display: flex; align-items: center; gap: 6px;
+    background: var(--av-gray); padding: 7px 12px; border-radius: 20px;
+    font-size: 14px; font-weight: 700; color: #1a1a1a; }
+  #header .wallet .coin { color: var(--av-green); font-size: 14px; }
+  #header .wallet.flash { background: #e6ffe6; transition: .3s; }
+
+  /* main */
+  #main { flex: 1; overflow: hidden; position: relative; display: flex; flex-direction: column; }
+  .page { flex: 1; overflow-y: auto; overflow-x: hidden; -webkit-overflow-scrolling: touch;
+    display: none; flex-direction: column; }
+  .page.active { display: flex; }
+  .page::-webkit-scrollbar { width: 0; }
+
+  /* feed */
+  #feed .topbar { padding: 12px 16px 6px; }
+  #feed .topbar h1 { font-size: 20px; font-weight: 800; }
+  #feed .topbar p { font-size: 12.5px; color: var(--av-muted); margin-top: 3px; line-height: 1.35; }
+  #grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 12px 14px 24px; }
+  .card { background: #fff; border-radius: 12px; overflow: hidden; box-shadow: var(--av-shadow);
+    cursor: pointer; transition: transform .12s; position: relative; display: flex; flex-direction: column; }
+  .card:active { transform: scale(.97); }
+  .card .photo { height: 140px; background: var(--av-gray); display: flex; align-items: center;
+    justify-content: center; font-size: 36px; font-weight: 800; color: #fff; position: relative; overflow: hidden; }
+  .card .photo img { width: 100%; height: 100%; object-fit: cover; position: absolute; inset: 0; z-index: 1; }
+  .card .photo .idx { position: absolute; top: 6px; left: 6px; background: rgba(0,0,0,.55);
+    color: #fff; font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 10px; z-index: 2; }
+  .card .photo .price-tag { position: absolute; bottom: 6px; left: 6px; background: var(--av-green);
+    color: #fff; font-size: 12px; font-weight: 800; padding: 3px 9px; border-radius: 9px; z-index: 2; }
+  .card .info { padding: 9px 11px 11px; display: flex; flex-direction: column; flex: 1; }
+  .card .name { font-size: 14px; font-weight: 700; white-space: nowrap; overflow: hidden;
+    text-overflow: ellipsis; }
+  .card .sub { font-size: 11.5px; color: var(--av-muted); margin-top: 2px; }
+  .card .footer { display: flex; align-items: center; justify-content: space-between; margin-top: auto; padding-top: 7px; }
+  .card .price { font-size: 15px; font-weight: 800; color: #1a1a1a; }
+  .card .price .cur { font-size: 11px; color: var(--av-muted); font-weight: 600; margin-left: 2px; }
+  .card .owned-badge { position: absolute; top: 6px; right: 6px; background: var(--av-blue);
+    color: #fff; font-size: 10px; font-weight: 800; padding: 3px 8px; border-radius: 10px;
+    letter-spacing: .5px; z-index: 2; }
+  .card.owned .photo img { filter: grayscale(.4) opacity(.8); }
+  .card .btn-buy { background: var(--av-green); color: #fff; border: none; border-radius: 8px;
+    padding: 6px 10px; font-size: 12px; font-weight: 700; cursor: pointer; }
+  .card .btn-buy:disabled { background: var(--av-gray-2); color: var(--av-muted); cursor: default; }
+
+  /* profile */
+  #profile { padding-bottom: 24px; }
+  .prof-head { padding: 18px 16px 12px; display: flex; gap: 14px; align-items: center;
+    border-bottom: 1px solid var(--av-border); }
+  .prof-av { width: 68px; height: 68px; border-radius: 50%; background: linear-gradient(135deg,#c9d6e5,#a9b8cc);
+    display: flex; align-items: center; justify-content: center; font-size: 26px; font-weight: 800;
+    color: #fff; flex: 0 0 68px; overflow: hidden; }
+  .prof-av img { width: 100%; height: 100%; object-fit: cover; }
+  .prof-meta h2 { font-size: 18px; font-weight: 800; }
+  .prof-meta p { font-size: 12.5px; color: var(--av-muted); margin-top: 2px; }
+  .prof-stats { display: flex; gap: 18px; margin-top: 6px; }
+  .prof-stats .st { font-size: 12px; color: var(--av-muted); }
+  .prof-stats .st b { display: block; font-size: 16px; color: #1a1a1a; font-weight: 800; }
+  .section-title { padding: 16px 16px 8px; font-size: 14px; font-weight: 800; color: #1a1a1a;
+    display: flex; align-items: center; justify-content: space-between; }
+  .section-title .count { font-size: 12px; color: var(--av-muted); font-weight: 600; }
+  #owned-list { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 0 14px 16px; }
+  .owned-card { background: #fff; border-radius: 12px; overflow: hidden; box-shadow: var(--av-shadow);
+    position: relative; display: flex; flex-direction: column; }
+  .owned-card .photo { height: 100px; background: var(--av-gray); display: flex; align-items: center;
+    justify-content: center; font-size: 28px; font-weight: 800; color: #fff; position: relative; }
+  .owned-card .photo img { width: 100%; height: 100%; object-fit: cover; position: absolute; inset: 0; }
+  .owned-card .info { padding: 8px 10px 10px; }
+  .owned-card .name { font-size: 13px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .owned-card .price { font-size: 13px; font-weight: 800; color: var(--av-green); margin-top: 2px; }
+  .owned-card .btn-sell { margin-top: 6px; width: 100%; background: var(--av-blue); color: #fff;
+    border: none; border-radius: 7px; padding: 6px; font-size: 12px; font-weight: 700; cursor: pointer; }
+  .owned-card .btn-sell:disabled { background: var(--av-gray-2); color: var(--av-muted); cursor: default; }
+  .btn-work { display: block; margin: 10px 16px 20px; width: calc(100% - 32px);
+    background: var(--av-gray); border: 1px dashed var(--av-border); color: var(--av-text);
+    padding: 12px; border-radius: 10px; font-size: 13px; font-weight: 700; cursor: pointer; }
+  .btn-work:disabled { opacity: .5; }
+
+  /* chat */
+  #chat-list { padding: 10px 0; }
+  .chat-item { display: flex; align-items: center; padding: 12px 16px; gap: 12px;
+    border-bottom: 1px solid var(--av-border); cursor: pointer; }
+  .chat-item:hover { background: var(--av-gray); }
+  .chat-item .c-av { width: 46px; height: 46px; border-radius: 50%; background: var(--av-gray-2);
+    display: flex; align-items: center; justify-content: center; font-size: 18px; font-weight: 800;
+    color: #fff; flex: 0 0 46px; overflow: hidden; }
+  .chat-item .c-av img { width: 100%; height: 100%; object-fit: cover; }
+  .chat-item .c-info { flex: 1; min-width: 0; }
+  .chat-item .c-name { font-size: 14px; font-weight: 700; }
+  .chat-item .c-last { font-size: 12.5px; color: var(--av-muted); white-space: nowrap;
+    overflow: hidden; text-overflow: ellipsis; margin-top: 2px; }
+  .chat-item .c-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--av-blue); }
+  #chat-view { display: none; flex-direction: column; height: 100%; background: #f7f9fb; }
+  #chat-view.active { display: flex; }
+  #chat-header { display: flex; align-items: center; gap: 10px; padding: 10px 16px;
+    background: #fff; border-bottom: 1px solid var(--av-border); }
+  #chat-header .back { font-size: 22px; cursor: pointer; color: var(--av-blue); padding: 0 6px; }
+  #chat-header .c-name { font-size: 15px; font-weight: 700; }
+  #chat-messages { flex: 1; overflow-y: auto; padding: 16px; display: flex; flex-direction: column; gap: 8px; }
+  .bubble { max-width: 80%; padding: 9px 12px; border-radius: 14px; font-size: 14px; line-height: 1.35;
+    animation: pop .15s ease-out; word-wrap: break-word; }
+  @keyframes pop { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+  .bubble.bot { background: #fff; color: #1a1a1a; border-bottom-left-radius: 4px; align-self: flex-start; box-shadow: 0 1px 3px rgba(0,0,0,.06); }
+  .bubble.me { background: var(--av-blue); color: #fff; border-bottom-right-radius: 4px; align-self: flex-end; }
+  .bubble.sys { background: transparent; color: var(--av-muted); font-size: 12px; align-self: center; text-align: center; }
+  #chat-actions { display: flex; gap: 8px; padding: 10px 16px; background: #fff; border-top: 1px solid var(--av-border); flex-wrap: wrap; }
+  #chat-actions button { flex: 1; min-width: 80px; padding: 10px; border-radius: 8px; font-size: 13px;
+    font-weight: 700; cursor: pointer; border: none; }
+  .btn-primary { background: var(--av-green); color: #fff; }
+  .btn-primary:disabled { background: var(--av-gray-2); color: var(--av-muted); cursor: default; }
+  .btn-secondary { background: var(--av-gray); color: var(--av-text); border: 1px solid var(--av-border) !important; }
+  .btn-secondary:disabled { opacity: .5; cursor: default; }
+
+  /* nav */
+  #nav { height: var(--h-nav); flex: 0 0 var(--h-nav); display: flex;
+    background: #fff; border-top: 1px solid var(--av-border); z-index: 15; padding-bottom: 4px; }
+  #nav .nav-item { flex: 1; display: flex; flex-direction: column; align-items: center;
+    justify-content: center; gap: 3px; color: var(--av-muted); font-size: 11px; font-weight: 600;
+    cursor: pointer; transition: color .15s; }
+  #nav .nav-item.active { color: var(--av-blue); }
+  #nav .nav-item .ic { font-size: 20px; line-height: 1; }
+
+  /* toast */
+  #toast { position: absolute; top: 60px; left: 50%; transform: translate(-50%, -20px);
+    background: rgba(26,26,26,.95); color: #fff; padding: 10px 18px; border-radius: 12px;
+    font-size: 13px; font-weight: 600; opacity: 0; transition: .25s; z-index: 60;
+    pointer-events: none; white-space: nowrap; box-shadow: 0 4px 16px rgba(0,0,0,.2); }
+  #toast.show { transform: translate(-50%, 0); opacity: 1; }
+  #toast.green { background: var(--av-green); }
+  #toast.blue { background: var(--av-blue); }
+
+  /* modal */
+  #modal { position: absolute; inset: 0; background: rgba(0,0,0,.4); z-index: 55;
+    display: none; align-items: flex-end; }
+  #modal.show { display: flex; animation: fadein .2s; }
+  @keyframes fadein { from{opacity:0} to{opacity:1} }
+  #modal .sheet { background: #fff; width: 100%; border-radius: 22px 22px 0 0; padding: 20px;
+    animation: slideup .22s ease-out; max-height: 80%; overflow-y: auto; }
+  @keyframes slideup { from{transform:translateY(100%)} to{transform:none} }
+  #modal .sheet h3 { font-size: 17px; font-weight: 800; margin-bottom: 14px; }
+  #modal .sheet .big-photo { height: 160px; border-radius: 14px; display: flex; align-items: center;
+    justify-content: center; font-size: 52px; font-weight: 800; color: #fff; margin-bottom: 14px;
+    position: relative; overflow: hidden; }
+  #modal .sheet .big-photo img { width: 100%; height: 100%; object-fit: cover; position: absolute; inset: 0; }
+  #modal .sheet .row { display: flex; justify-content: space-between; font-size: 13.5px;
+    padding: 7px 0; border-bottom: 1px solid var(--av-border); }
+  #modal .sheet .row:last-of-type { border-bottom: none; }
+  #modal .sheet .row b { color: #1a1a1a; }
+  #modal .sheet .actions { display: flex; gap: 10px; margin-top: 16px; }
+  #modal .sheet .actions button { flex: 1; padding: 12px; border-radius: 10px; font-size: 14px;
+    font-weight: 700; cursor: pointer; border: none; }
+  #modal .sheet .actions .primary { background: var(--av-green); color: #fff; }
+  #modal .sheet .actions .secondary { background: var(--av-gray); color: #1a1a1a; }
+  #modal .sheet .actions button:disabled { opacity: .4; cursor: default; }
+
+  /* final screen */
+  #final { position: absolute; inset: 0; background: #fff; z-index: 70;
+    display: none; flex-direction: column; align-items: center; justify-content: center;
+    padding: 40px 30px; text-align: center; }
+  #final.show { display: flex; animation: fadein .5s; }
+  #final .trophy { font-size: 64px; margin-bottom: 16px; }
+  #final h1 { font-size: 22px; font-weight: 800; margin-bottom: 10px; }
+  #final p { font-size: 14px; color: var(--av-muted); line-height: 1.6; max-width: 300px; }
+  #final button { margin-top: 24px; background: var(--av-blue); color: #fff; border: none;
+    padding: 14px 32px; border-radius: 12px; font-size: 15px; font-weight: 700; cursor: pointer; }
+
+  /* avatar letter colors */
+  .c-red { background: linear-gradient(135deg,#ff7b7b,#e04848); }
+  .c-blue { background: linear-gradient(135deg,#7bb8ff,#487be0); }
+  .c-green { background: linear-gradient(135deg,#7bffa8,#48e07b); }
+  .c-purple { background: linear-gradient(135deg,#c97bff,#9048e0); }
+  .c-orange { background: linear-gradient(135deg,#ffb87b,#e08848); }
+  .c-teal { background: linear-gradient(135deg,#7bfff0,#48e0c9); }
+  .c-pink { background: linear-gradient(135deg,#ff7bd0,#e048a4); }
+
+  @media (max-width: 500px) {
+    #stage { padding: 0; }
+    #phone { width: 100%; height: 100%; border-radius: 0; padding: 0; box-shadow: none; }
+    #screen { border-radius: 0; }
+    #notch { display: none; }
+    :root { --h-status: 38px; }
+    #statusbar { padding-top: 2px; }
+  }
+
+  /* iOS-inspired Liquid Glass refresh */
+  :root { --av-blue:#397cff; --av-blue-d:#245fdb; --av-green:#20bd83; --av-gray:rgba(255,255,255,.62); --av-gray-2:rgba(130,150,180,.18); --av-border:rgba(255,255,255,.52); --av-muted:#77849a; --av-shadow:0 12px 34px rgba(37,61,103,.10); }
+  html, body { background:#dce7f6; }
+  #stage { background:radial-gradient(ellipse at 18% 8%,#f8fbff 0%,#dce8f8 42%,#c9d6ec 100%); }
+  #screen { background:linear-gradient(160deg,#f9fbff 0%,#edf3fc 55%,#e6eefb 100%); }
+  #statusbar, #header, #nav { background:rgba(250,252,255,.70); backdrop-filter:blur(24px) saturate(180%); -webkit-backdrop-filter:blur(24px) saturate(180%); }
+  #header { border-bottom:1px solid rgba(255,255,255,.8); box-shadow:0 5px 20px rgba(46,75,120,.05); }
+  #header .logo { color:#3478f6; }
+  #header .wallet { background:rgba(255,255,255,.72); border:1px solid rgba(255,255,255,.9); box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 4px 14px rgba(44,76,130,.08); }
+  .card, .owned-card { background:rgba(255,255,255,.68); border:1px solid rgba(255,255,255,.9); border-radius:20px; box-shadow:0 10px 28px rgba(40,66,110,.10),inset 0 1px 0 rgba(255,255,255,.9); backdrop-filter:blur(18px); -webkit-backdrop-filter:blur(18px); }
+  .card:active { transform:scale(.975); }
+  .card .photo, .owned-card .photo { border-radius:0; }
+  .card .btn-buy, .owned-card .btn-sell, #modal .sheet .actions .primary, .btn-primary { background:linear-gradient(135deg,#3987ff,#625de8); border-radius:12px; box-shadow:0 5px 14px rgba(58,112,230,.2); }
+  #nav { border-top:1px solid rgba(255,255,255,.85); box-shadow:0 -8px 28px rgba(43,68,110,.07); }
+  #nav .nav-item.active { color:#397cff; }
+  #nav .nav-item.active .ic { filter:drop-shadow(0 2px 5px rgba(57,124,255,.28)); }
+  #modal { background:rgba(18,30,52,.28); backdrop-filter:blur(9px); -webkit-backdrop-filter:blur(9px); }
+  #modal .sheet { background:rgba(249,252,255,.92); border:1px solid rgba(255,255,255,.9); border-bottom:0; border-radius:28px 28px 0 0; backdrop-filter:blur(30px); -webkit-backdrop-filter:blur(30px); }
+  .prof-head { border-bottom:1px solid rgba(255,255,255,.75); }
+  .chat-item { border-bottom:1px solid rgba(255,255,255,.6); }
+  #chat-header, #chat-actions { background:rgba(250,252,255,.82); backdrop-filter:blur(20px); -webkit-backdrop-filter:blur(20px); }
+  .bubble.bot { background:rgba(255,255,255,.82); border:1px solid rgba(255,255,255,.9); }
+
+  /* Registration + leaderboard */
+  #authGate { position:absolute; inset:0; z-index:100; display:flex; align-items:center; justify-content:center; padding:24px;
+    background:radial-gradient(ellipse at 20% 0%,rgba(90,160,255,.28),transparent 45%),rgba(8,14,28,.76); backdrop-filter:blur(24px); -webkit-backdrop-filter:blur(24px); }
+  #authCard { width:100%; max-width:340px; padding:26px 22px; border:1px solid rgba(255,255,255,.55); border-radius:28px;
+    background:linear-gradient(145deg,rgba(255,255,255,.94),rgba(238,245,255,.82)); box-shadow:0 24px 70px rgba(0,0,0,.24); }
+  #authCard .auth-mark { font-size:34px; margin-bottom:12px; }
+  #authCard h2 { font-size:24px; font-weight:850; letter-spacing:-.7px; }
+  #authCard p { margin:7px 0 18px; color:#667085; font-size:13px; line-height:1.45; }
+  #authCard label { display:block; font-size:12px; font-weight:750; color:#475467; margin:12px 0 6px; }
+  #authCard input { width:100%; border:1px solid rgba(110,130,160,.28); background:rgba(255,255,255,.8); border-radius:14px; padding:14px 13px;
+    font:600 15px -apple-system,BlinkMacSystemFont,sans-serif; outline:none; color:#101828; }
+  #authCard input:focus { border-color:#5798ff; box-shadow:0 0 0 3px rgba(87,152,255,.15); }
+  #authSubmit { width:100%; margin-top:18px; padding:14px; border:0; border-radius:15px; color:white; font-weight:800; font-size:15px;
+    background:linear-gradient(135deg,#2684ff,#6557e8); box-shadow:0 8px 22px rgba(50,110,230,.28); }
+  #authError { color:#d92d20; min-height:16px; font-size:12px; margin-top:9px; }
+  #leaderboard { padding:14px 16px 24px; }
+  .rank-row { display:flex; align-items:center; gap:12px; padding:13px; margin:8px 0; border:1px solid rgba(140,160,190,.18);
+    border-radius:18px; background:rgba(255,255,255,.72); box-shadow:0 5px 18px rgba(30,60,100,.06); }
+  .rank-no { width:30px; font-size:17px; font-weight:900; text-align:center; }
+  .rank-name { font-size:14px; font-weight:800; flex:1; }
+  .rank-earned { font-size:14px; font-weight:850; color:#16875b; }
+  .rank-sub { color:#7a8699; font-size:11px; margin-top:3px; }
+  #leaderRefresh { width:100%; border:0; border-radius:14px; padding:12px; background:rgba(65,130,240,.12); color:#2168ce; font-weight:800; margin:12px 0; }
+  #leaderStatus { color:#7a8699; font-size:12px; text-align:center; margin:8px 0; }
+
+  /* 43CLASS — polished Liquid Glass / dark-first visual system */
+  :root { --av-blue:#78a7ff; --av-green:#43d6a0; --av-bg:#0d1220; --av-text:#edf3ff; --av-muted:#91a0b9; --av-gray:#202a3d; --av-gray-2:#2b3850; --av-border:rgba(255,255,255,.10); --av-shadow:0 16px 38px rgba(0,0,0,.24); }
+  html,body { background:#080d18; color:var(--av-text); }
+  #stage { background:radial-gradient(ellipse at 15% 5%,#263b62 0%,#111a2d 42%,#080d18 100%); }
+  #phone { box-shadow:0 0 0 1px rgba(255,255,255,.16),0 30px 90px rgba(0,0,0,.58); }
+  #screen { background:linear-gradient(155deg,#111a2b 0%,#0d1422 58%,#101a2d 100%); }
+  #statusbar,#header,#nav { color:#edf3ff; background:rgba(16,24,40,.76); border-color:rgba(255,255,255,.09); backdrop-filter:blur(28px) saturate(170%); -webkit-backdrop-filter:blur(28px) saturate(170%); }
+  #statusbar { color:#edf3ff; } .bars i,#batt { border-color:#edf3ff; } .bars i,#battfill,#batt::after { background:#edf3ff; }
+  #header .logo { color:#f4f7ff; font-size:20px; letter-spacing:-.7px; } #header .logo span { color:#7da9ff; }
+  #header .logo small { display:block; font-size:9px; letter-spacing:1.6px; color:#8ea5cc; font-weight:800; margin-top:-2px; }
+  #header .wallet { color:#f5f8ff; background:rgba(255,255,255,.09); border:1px solid rgba(255,255,255,.13); box-shadow:inset 0 1px rgba(255,255,255,.12); }
+  .theme-toggle { border:1px solid rgba(255,255,255,.14); background:rgba(255,255,255,.08); color:#f5f8ff; border-radius:12px; width:34px; height:34px; font-size:17px; cursor:pointer; }
+  .page { color:var(--av-text); } #feed .topbar h1,.section-title,.prof-meta h2,.prof-stats .st b { color:#f4f7ff; }
+  #feed .topbar { padding-top:18px; } #feed .topbar h1 { font-size:25px; letter-spacing:-.8px; }
+  .card,.owned-card { background:rgba(255,255,255,.075); border:1px solid rgba(255,255,255,.12); border-radius:19px; box-shadow:0 12px 30px rgba(0,0,0,.20),inset 0 1px rgba(255,255,255,.08); backdrop-filter:blur(18px); -webkit-backdrop-filter:blur(18px); }
+  .card .name,.card .price,.owned-card .name { color:#f2f6ff; } .card .photo { height:148px; background:#1b2940; }
+  .card .photo img { transition:transform .35s ease; } .card:active .photo img { transform:scale(1.04); }
+  .card .price-tag { background:rgba(10,18,32,.78); border:1px solid rgba(255,255,255,.2); backdrop-filter:blur(10px); }
+  .card .btn-buy,.owned-card .btn-sell,#modal .sheet .actions .primary,.btn-primary { background:linear-gradient(135deg,#4c91ff,#7868ef); box-shadow:0 6px 18px rgba(75,126,255,.24); border-radius:11px; }
+  .prof-head { border-color:var(--av-border); } .prof-av { background:linear-gradient(135deg,#6398ff,#8068e9); }
+  .btn-work { color:#dce8ff; background:rgba(105,145,220,.12); border:1px solid rgba(125,165,240,.25); border-radius:14px; }
+  .chat-item { border-color:var(--av-border); } .chat-item:hover { background:rgba(255,255,255,.06); }
+  .chat-item .c-av { background:#33425e; } #chat-view { background:#101a2b; }
+  #chat-header,#chat-actions { background:rgba(18,28,46,.92); border-color:var(--av-border); }
+  #chat-header .c-name { color:#f4f7ff; } #chat-header .back { color:#8fb4ff; }
+  #chat-messages { background:radial-gradient(ellipse at top,#17243a,#101a2b 65%); }
+  .bubble.bot { background:rgba(255,255,255,.09); color:#edf3ff; border:1px solid rgba(255,255,255,.08); box-shadow:none; }
+  .bubble.me { background:linear-gradient(135deg,#4b91ff,#7568e9); }
+  .bubble.sys { color:#9aaac3; }
+  #chat-compose { display:flex; gap:8px; padding:10px 12px; background:rgba(18,28,46,.95); border-top:1px solid var(--av-border); }
+  #chat-compose input { min-width:0; flex:1; border:1px solid rgba(255,255,255,.12); background:rgba(255,255,255,.07); color:#f4f7ff; border-radius:14px; padding:12px 13px; outline:none; font:13px -apple-system,BlinkMacSystemFont,sans-serif; }
+  #chat-compose input::placeholder { color:#8392ab; } #chat-compose button { width:42px; border:0; border-radius:13px; color:white; background:linear-gradient(135deg,#4b91ff,#7568e9); font-size:20px; font-weight:800; }
+  #nav { box-shadow:0 -10px 30px rgba(0,0,0,.18); } #nav .nav-item.active { color:#8fb4ff; }
+  #modal .sheet { background:rgba(20,30,49,.97); color:#f3f6ff; border:1px solid rgba(255,255,255,.12); }
+  #modal .sheet h3,#modal .sheet .row b { color:#f4f7ff; } #modal .sheet .row { border-color:var(--av-border); }
+  #modal .sheet .actions .secondary { background:rgba(255,255,255,.09); color:#e8efff; }
+  #toast { background:rgba(8,14,26,.94); border:1px solid rgba(255,255,255,.12); }
+  #final { background:linear-gradient(145deg,#111b2e,#0b1220); color:#f3f6ff; } #final p { color:#aab8cf; }
+  #authGate { background:radial-gradient(ellipse at 20% 0%,rgba(90,145,255,.30),transparent 48%),rgba(3,7,15,.84); }
+  #authCard { color:#f2f6ff; background:linear-gradient(145deg,rgba(30,45,70,.97),rgba(17,27,45,.96)); border:1px solid rgba(255,255,255,.16); }
+  #authCard .auth-mark { width:54px;height:54px;display:grid;place-items:center;border-radius:17px;background:linear-gradient(135deg,#4b91ff,#7968ec);font-size:21px;font-weight:900;letter-spacing:-1px;box-shadow:0 8px 24px rgba(75,126,255,.3); }
+  #authCard p,#authCard label { color:#aab8cf; } #authCard input { color:#f4f7ff;background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.15); }
+  #authCard input::placeholder { color:#8292ad; }
+  .rank-row { background:rgba(255,255,255,.07); border-color:rgba(255,255,255,.1); } .rank-name { color:#f4f7ff; }
+  #leaderRefresh { background:rgba(90,145,255,.16); color:#a9c8ff; }
+  /* Optional light appearance */
+  body.light-mode { --av-text:#172033; --av-muted:#71809a; --av-gray:#eef3fb; --av-gray-2:#dce5f2; --av-border:rgba(35,65,110,.12); }
+  body.light-mode #stage { background:radial-gradient(ellipse at 15% 5%,#fff 0%,#dce8f8 55%,#cbd8ed 100%); }
+  body.light-mode #screen { background:linear-gradient(155deg,#f8fbff,#eaf1fb); }
+  body.light-mode #statusbar,body.light-mode #header,body.light-mode #nav { color:#172033;background:rgba(250,252,255,.82); }
+  body.light-mode #statusbar { color:#172033; } body.light-mode .bars i,body.light-mode #batt,body.light-mode #battfill,body.light-mode #batt::after { background:#172033;border-color:#172033; }
+  body.light-mode #header .logo { color:#3478f6; } body.light-mode #header .logo span { color:#20bd83; }
+  body.light-mode #header .wallet { color:#172033;background:rgba(255,255,255,.8); }
+  body.light-mode .theme-toggle { color:#172033;background:rgba(255,255,255,.8);border-color:#dbe4f2; }
+  body.light-mode #feed .topbar h1,body.light-mode .section-title,body.light-mode .prof-meta h2,body.light-mode .prof-stats .st b { color:#172033; }
+  body.light-mode .card,body.light-mode .owned-card,body.light-mode .rank-row { background:rgba(255,255,255,.82);border-color:rgba(255,255,255,.9); }
+  body.light-mode .card .name,body.light-mode .card .price,body.light-mode .owned-card .name,body.light-mode .rank-name { color:#172033; }
+  body.light-mode .chat-item:hover { background:#eef3fb; } body.light-mode #chat-view,body.light-mode #chat-messages { background:#f0f4fb; }
+  body.light-mode #chat-header,body.light-mode #chat-actions,body.light-mode #chat-compose { background:rgba(250,252,255,.94); }
+  body.light-mode #chat-header .c-name { color:#172033; } body.light-mode .bubble.bot { background:white;color:#172033;border-color:#e4eaf3; }
+  body.light-mode #chat-compose input { background:white;color:#172033;border-color:#dce5f2; }
+  body.light-mode #modal .sheet { background:rgba(250,252,255,.98);color:#172033; } body.light-mode #modal .sheet h3,body.light-mode #modal .sheet .row b { color:#172033; }
+  body.light-mode #modal .sheet .actions .secondary { color:#172033;background:#edf2f9; }
+  body.light-mode #final { background:linear-gradient(145deg,#f8fbff,#eaf1fb);color:#172033; }
+  body.light-mode #final p { color:#71809a; }
+  @media (prefers-reduced-motion: reduce) { *,*::before,*::after { animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important; } }
+
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="phone">
+    <div id="notch"></div>
+    <div id="screen">
+
+      <div id="statusbar">
+        <span id="clock">09:41</span>
+        <span class="right">
+          <span class="bars"><i></i><i></i><i></i><i></i></span>
+          <span>4G</span>
+          <span id="batt"><span id="battfill" style="width:100%"></span></span>
+        </span>
+      </div>
+
+      <div id="header">
+        <div class="logo">avito<span>.</span><small> 4.3 Флиппер</small></div>
+        <button id="themeToggle" class="theme-toggle" type="button" aria-label="Переключить тему" onclick="toggleTheme()">☾</button>
+        <div class="wallet" id="walletDisplay">
+          <span class="coin">₽</span> <span id="balanceText">10 000</span>
+        </div>
+      </div>
+
+      <div id="main">
+        <div id="feed" class="page active">
+          <div class="topbar">
+            <h1>4.3 Флиппер</h1>
+            <p>Маркет класса: выбирай лоты, договаривайся о цене и собирай коллекцию.</p>
+          </div>
+          <div id="grid"></div>
+        </div>
+
+        <div id="profile" class="page">
+          <div class="prof-head">
+            <div class="prof-av" id="profAv">А</div>
+            <div class="prof-meta">
+              <h2 id="profName">Игрок</h2>
+              <p id="profRole">Участник класса 4.3</p>
+              <div class="prof-stats">
+                <div class="st">Собрано <b id="profOwned">0/16</b></div>
+                <div class="st">Баланс <b id="profBalance">0</b></div>
+              </div>
+            </div>
+          </div>
+          <div class="section-title">Мой инвентарь <span class="count" id="invCount">0</span></div>
+          <div id="owned-list"></div>
+          <button class="btn-work" id="btnWork">💼 Подработка (+300 ₽)</button>
+          <p style="text-align:center;font-size:11px;color:var(--av-muted);margin-bottom:20px;">Демо-маркет. Все лоты и персонажи вымышлены.</p>
+        </div>
+
+        <div id="leaderboard" class="page">
+          <div class="topbar"><h1>🏆 Рейтинг класса</h1><p>Кто больше заработал за подработки</p></div>
+          <div id="leaderRows"></div>
+          <div id="leaderStatus">Подключаем рейтинг…</div>
+          <button id="leaderRefresh" onclick="loadLeaderboard()">Обновить рейтинг</button>
+        </div>
+
+        <div id="chat-page" class="page">
+          <div class="topbar"><h1>Сообщения</h1><p>Обсуждай лоты и торгуйся с продавцами</p></div><div id="chat-list"></div>
+          <div id="chat-view">
+            <div id="chat-header">
+              <span class="back" onclick="closeChat()">‹</span>
+              <div class="c-av" id="chAv">?</div>
+              <div class="c-name" id="chName">Бот</div>
+            </div>
+            <div id="chat-messages"></div>
+            <form id="chat-compose" onsubmit="sendChatMessage(event)"><input id="chatInput" maxlength="240" placeholder="Напиши продавцу или предложи цену…" autocomplete="off"><button type="submit" aria-label="Отправить">↑</button></form>
+            <div id="chat-actions"></div>
+          </div>
+        </div>
+      </div>
+
+      <div id="nav">
+        <div class="nav-item active" data-page="feed" onclick="switchPage('feed')">
+          <span class="ic">🏷️</span><span>Лоты</span>
+        </div>
+        <div class="nav-item" data-page="profile" onclick="switchPage('profile')">
+          <span class="ic">👤</span><span>Профиль</span>
+        </div>
+        <div class="nav-item" data-page="leaderboard" onclick="switchPage('leaderboard')">
+          <span class="ic">🏆</span><span>Рейтинг</span>
+        </div>
+        <div class="nav-item" data-page="chat-page" onclick="switchPage('chat-page')">
+          <span class="ic">💬</span><span>Чат</span>
+        </div>
+      </div>
+
+      <div id="toast"></div>
+
+      <div id="modal">
+        <div class="sheet" id="modalSheet"></div>
+      </div>
+
+      <div id="final">
+        <div class="trophy">🏆</div>
+        <h1>Класс собран!</h1>
+        <p id="finalText"></p>
+        <button onclick="location.reload()">Играть заново</button>
+      </div>
+      <div id="authGate">
+        <div id="authCard">
+          <div class="auth-mark">43</div>
+          <h2>avito · 4.3 Флиппер</h2>
+          <p>Торговая площадка класса. Создай профиль, чтобы сохранять прогресс и участвовать в общем рейтинге.</p>
+          <form id="authForm">
+            <label for="playerName">Имя или игровой ник</label>
+            <input id="playerName" maxlength="32" autocomplete="name" placeholder="Например, Алексей или Alex" required>
+            <label for="classCode">Код приглашения класса</label>
+            <input id="classCode" maxlength="32" autocomplete="off" placeholder="Код от организатора" required>
+            <button id="authSubmit" type="submit">Создать профиль</button>
+            <div id="authError"></div>
+          </form>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  // Локальные фотографии проекта находятся в папке img/.
+  const IMAGES = [
+    "img/1.jpg",
+    "img/2.jpg",
+    "img/3.jpg",
+    "img/4.jpg",
+    "img/5.jpg",
+    "img/6.jpg",
+    "img/7.jpg",
+    "img/8.jpg",
+    "img/9.jpg",
+    "img/10.jpg",
+    "img/11.jpg",
+    "img/12.jpg",
+    "img/13.jpg",
+    "img/14.jpg",
+    "img/19.jpg",
+    "img/20.jpg"
+  ];
+
+  // Лоты: id, имя, стартовая цена, продавец, индекс фото
+  const LOT_DATA = [
+    { id: 1, name: "Дмитрий Ф.", price: 900, seller: "Даня", img: 0 },
+    { id: 2, name: "Дарина М.", price: 950, seller: "Даша", img: 1 },
+    { id: 3, name: "Вика Н.", price: 1000, seller: "Никита", img: 2 },
+    { id: 4, name: "Юля", price: 1050, seller: "Юля-мама", img: 3 },
+    { id: 5, name: "Ярослав К.", price: 1100, seller: "Ярик", img: 4 },
+    { id: 6, name: "Михаил Д.", price: 1150, seller: "Миша", img: 5 },
+    { id: 7, name: "Самира", price: 1200, seller: "Самира", img: 6 },
+    { id: 8, name: "Вика Н.", price: 1250, seller: "Вика", img: 7 },
+    { id: 9, name: "Михаил Б.", price: 1300, seller: "Миша Б.", img: 8 },
+    { id: 10, name: "Ева Х.", price: 1350, seller: "Ева", img: 9 },
+    { id: 11, name: "Ева Х. и Саша П.", price: 1400, seller: "Двойка", img: 10 },
+    { id: 12, name: "Варвара Б. и Маша", price: 1450, seller: "Варя+Маша", img: 11 },
+    { id: 13, name: "Варвара Ф.", price: 1500, seller: "Варя Ф.", img: 12 },
+    { id: 14, name: "Варвара К.", price: 1550, seller: "Варя К.", img: 13 },
+    { id: 19, name: "Антон А.", price: 1900, seller: "Антон", img: 14 },
+    { id: 20, name: "Арина М.", price: 1600, seller: "Арина", img: 15 }
+  ];
+
+  const TOTAL_LOTS = LOT_DATA.length;
+  const S = {
+    balance: 10000,
+    owned: new Set(),
+    cooldowns: {},
+    bots: {},
+    chats: {},
+    activeChat: null,
+    lastWork: 0,
+    classCollected: false,
+  };
+
+  const DEVICE_KEY = "class_market_device_v1";
+  const USER_KEY = "class_market_user_v1";
+  let deviceId = localStorage.getItem(DEVICE_KEY);
+  if (!deviceId) { deviceId = crypto.randomUUID(); localStorage.setItem(DEVICE_KEY, deviceId); }
+  let currentUser = null;
+  async function api(path, payload) {
+    const response = await fetch("/api/" + path, {
+      method: payload ? "POST" : "GET",
+      headers: payload ? {"Content-Type":"application/json"} : {},
+      body: payload ? JSON.stringify({...payload, deviceId}) : undefined
+    });
+    const data = await response.json().catch(()=>({error:"Ответ сервера не распознан"}));
+    if (!response.ok) throw new Error(data.error || "Ошибка сервера");
+    return data;
+  }
+  async function loadLeaderboard() {
+    const status = $("leaderStatus"), rows = $("leaderRows");
+    status.textContent = "Загружаем рейтинг…";
+    try {
+      const data = await api("leaderboard");
+      rows.innerHTML = "";
+      data.players.forEach((player, index) => {
+        const row = document.createElement("div"); row.className = "rank-row";
+        const medal = ["🥇","🥈","🥉"][index] || (index + 1);
+        row.innerHTML = `<div class="rank-no">${medal}</div><div class="rank-name"></div><div class="rank-earned">${fmt(player.earned)} ₽</div>`;
+        row.querySelector(".rank-name").textContent = player.name;
+        rows.appendChild(row);
+      });
+      status.textContent = data.players.length ? "Общий рейтинг обновлён" : "Пока нет участников. Стань первым!";
+    } catch (e) { status.textContent = "Рейтинг недоступен: " + e.message; }
+  }
+  async function registerPlayer(name, classCode) {
+    const data = await api("register", {name, classCode});
+    currentUser = data.player;
+    S.balance = Number(currentUser.balance || 10000);
+    loadGameState(); updateWallet(); updateProfile(); renderFeed(); renderProfileInv();
+    localStorage.setItem(USER_KEY, JSON.stringify(currentUser));
+    $("authGate").style.display = "none";
+    $("authError").textContent = "";
+    loadLeaderboard();
+  }
+
+  const COLORS = ["c-red","c-blue","c-green","c-purple","c-orange","c-teal","c-pink"];
+  function colorFor(str){
+    let h = 0;
+    for(let i=0;i<str.length;i++) h = (h*31 + str.charCodeAt(i)) | 0;
+    return COLORS[Math.abs(h) % COLORS.length];
+  }
+  function fmt(n){ return n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, " "); }
+  const stateKey = () => "class_market_state_43_" + (currentUser?.device_id || deviceId);
+  function saveGameState(){
+    try { localStorage.setItem(stateKey(), JSON.stringify({balance:S.balance, owned:[...S.owned], prices:LOT_DATA.map(x=>[x.id,x.price]), chats:S.chats})); } catch(e) {}
+  }
+  function loadGameState(){
+    try {
+      const saved=JSON.parse(localStorage.getItem(stateKey())||"null"); if(!saved) return;
+      if(Array.isArray(saved.owned)) S.owned=new Set(saved.owned.filter(id=>LOT_DATA.some(l=>l.id===id)));
+      if(Array.isArray(saved.prices)) saved.prices.forEach(([id,price])=>{const lot=LOT_DATA.find(l=>l.id===id);if(lot&&Number.isFinite(Number(price)))lot.price=Number(price);});
+      if(saved.chats && typeof saved.chats==="object") Object.keys(S.chats).forEach(k=>{if(Array.isArray(saved.chats[k]))S.chats[k]=saved.chats[k].slice(-100);});
+      if(Number.isFinite(Number(saved.balance))) S.balance=Number(saved.balance);
+    } catch(e) {}
+  }
+  window.toggleTheme = () => {
+    document.body.classList.toggle("light-mode");
+    const light=document.body.classList.contains("light-mode");
+    localStorage.setItem("class_market_theme_43", light?"light":"dark");
+    $("themeToggle").textContent=light?"☾":"☀";
+    document.querySelector('meta[name="theme-color"]').content=light?"#f4f7fc":"#101522";
+  };
+  if(localStorage.getItem("class_market_theme_43")==="light"){document.body.classList.add("light-mode");$("themeToggle").textContent="☾";}
+
+
+  const $ = id => document.getElementById(id);
+  const toast = (msg, type) => {
+    const t = $("toast");
+    t.textContent = msg;
+    t.className = "show " + (type || "");
+    clearTimeout(t._t);
+    t._t = setTimeout(()=>t.className = "", 2200);
+  };
+
+  // ---------- Clock & battery ----------
+  setInterval(()=>{
+    const d = new Date();
+    $("clock").textContent = String(d.getHours()).padStart(2,"0") + ":" + String(d.getMinutes()).padStart(2,"0");
+  }, 15000);
+  let batt = 100;
+  setInterval(()=>{
+    if(batt > 10) batt -= 1;
+    $("battfill").style.width = batt + "%";
+    if(batt < 20) $("battfill").style.background = "#e05252";
+  }, 30000);
+
+  // ---------- Init bots ----------
+  LOT_DATA.forEach(l => {
+    S.bots[l.seller] = { name: l.seller, lotId: l.id, offeredBuyback: false };
+    S.chats[l.seller] = [
+      { who: "bot", text: `Привет! Видел, ты ищешь ${l.name}? У меня как раз есть лот.` }
+    ];
+  });
+
+  // ---------- UI Helpers ----------
+  function updateWallet(){
+    $("balanceText").textContent = fmt(S.balance);
+    $("walletDisplay").classList.add("flash");
+    setTimeout(()=>$("walletDisplay").classList.remove("flash"), 400);
+  }
+  function updateProfile(){
+    if (currentUser) { $("profName").textContent = currentUser.name; $("profRole").textContent = "Участник класса 4.3"; }
+    $("profOwned").textContent = S.owned.size + "/" + TOTAL_LOTS;
+    $("profBalance").textContent = fmt(S.balance) + " ₽";
+    $("invCount").textContent = S.owned.size;
+  }
+
+  // ---------- Feed ----------
+  function renderFeed(){
+    const grid = $("grid");
+    grid.innerHTML = "";
+    LOT_DATA.forEach(lot => {
+      const isOwned = S.owned.has(lot.id);
+      const card = document.createElement("div");
+      card.className = "card" + (isOwned ? " owned" : "");
+      card.innerHTML = `
+        <div class="photo ${colorFor(lot.name)}">
+          <img src="${IMAGES[lot.img]}" alt="${lot.name}" onerror="this.style.display='none'">
+          <span class="idx">#${lot.id}</span>
+          ${isOwned ? '<span class="owned-badge">МОЙ</span>' : ''}
+          ${!isOwned ? `<span class="price-tag">${fmt(lot.price)} ₽</span>` : ''}
+        </div>
+        <div class="info">
+          <div class="name">${lot.name}</div>
+          <div class="sub">${lot.seller}</div>
+          <div class="footer">
+            <div class="price">${isOwned ? "Куплено" : fmt(lot.price)}${!isOwned ? '<span class="cur">₽</span>' : ''}</div>
+            ${!isOwned ? `<button class="btn-buy" onclick="event.stopPropagation(); buyLot(${lot.id})">Купить</button>` : ''}
+          </div>
+        </div>
+      `;
+      card.onclick = () => openLotModal(lot);
+      grid.appendChild(card);
+    });
+  }
+
+  // ---------- Modal ----------
+  function openLotModal(lot){
+    const isOwned = S.owned.has(lot.id);
+    const canAfford = S.balance >= lot.price;
+    $("modalSheet").innerHTML = `
+      <div class="big-photo ${colorFor(lot.name)}">
+        <img src="${IMAGES[lot.img]}" alt="${lot.name}" onerror="this.style.display='none'">
+      </div>
+      <h3>${lot.name}</h3>
+      <div class="row"><span>Продавец</span><b>${lot.seller}</b></div>
+      <div class="row"><span>Индекс</span><b>#${lot.id}</b></div>
+      <div class="row"><span>Цена</span><b style="color:var(--av-green)">${fmt(lot.price)} ₽</b></div>
+      <div class="actions">
+        <button class="secondary" onclick="closeModal()">Закрыть</button>
+        <button class="primary" ${isOwned || !canAfford ? 'disabled' : ''} onclick="buyLot(${lot.id}); closeModal();">
+          ${isOwned ? 'Уже куплен' : (canAfford ? 'Купить' : 'Не хватает')}
+        </button>
+      </div>
+    `;
+    $("modal").classList.add("show");
+  }
+  function closeModal(){ $("modal").classList.remove("show"); }
+
+  // ---------- Buy/Sell Logic ----------
+  function buyLot(id){
+    const lot = LOT_DATA.find(l => l.id === id);
+    if(!lot || S.owned.has(id)) return;
+    if(S.balance < lot.price) { toast("Недостаточно средств", "red"); return; }
+
+    S.balance -= lot.price;
+    S.owned.add(id);
+    
+    // Устанавливаем кулдаун продажи
+    S.cooldowns[id] = Date.now() + 30000;
+
+    updateWallet(); updateProfile(); renderFeed(); saveGameState();
+    toast(`Куплено: ${lot.name}`, "green");
+
+    // Бот пишет в чат
+    const chat = S.chats[lot.seller];
+    chat.push({ who: "bot", text: `Спасибо за покупку! Оформил ${lot.name}. Ну как, доволен?` });
+    
+    // Рандомный оффер на выкуп
+    if(Math.random() > 0.5){
+      setTimeout(() => {
+        const offerPrice = Math.floor(lot.price * (1.1 + Math.random() * 0.5));
+        chat.push({ who: "bot", text: `Слушай, а может продашь обратно? Даю ${fmt(offerPrice)} ₽.` });
+        S.bots[lot.seller].buybackOffer = offerPrice;
+        if(S.activeChat === lot.seller) renderChatMessages();
+      }, 4000 + Math.random() * 4000);
+    }
+
+    checkClassCollection();
+  }
+
+  function sellLot(id, isBuyback){
+    const lot = LOT_DATA.find(l => l.id === id);
+    if(!lot || !S.owned.has(id)) return;
+
+    let price;
+    if(isBuyback){
+      price = S.bots[lot.seller].buybackOffer;
+      S.bots[lot.seller].buybackOffer = null;
+    } else {
+      // Обычная продажа: коэффициент 0.9 - 2.2, но не больше 2.2
+      const coeff = 1.1 + Math.random() * 0.8; // 1.1 .. 1.9
+      price = Math.floor(lot.price * coeff);
+    }
+    
+    const commission = Math.floor(price * 0.08);
+    const net = price - commission;
+
+    S.balance += net;
+    S.owned.delete(id);
+    
+    // Лот возвращается в продажу с новой ценой
+    lot.price = Math.floor(lot.price * (1.05 + Math.random() * 0.1));
+    
+    updateWallet(); updateProfile(); renderFeed(); saveGameState();
+    toast(`Продано: +${fmt(net)} ₽ (комиссия ${fmt(commission)})`, "blue");
+    
+    if(S.activeChat && S.chats[S.activeChat]) {
+      S.chats[S.activeChat].push({ who: "sys", text: `Вы продали ${lot.name} за ${fmt(net)} ₽` });
+      renderChatMessages();
+    }
+  }
+
+  function checkClassCollection(){
+    if(S.owned.size === TOTAL_LOTS && !S.classCollected){
+      S.classCollected = true;
+      setTimeout(()=>{
+        $("finalText").textContent = `Вы скупили весь класс 4.3! Остаток на счету: ${fmt(S.balance)} ₽. Вы настоящий классный руководитель.`;
+        $("final").classList.add("show");
+      }, 1500);
+    }
+  }
+
+  // ---------- Work Button ----------
+  $("btnWork").onclick = async () => {
+    try {
+      const result = await api("work", {});
+      S.lastWork = Date.now();
+      S.balance = result.balance;
+      updateWallet(); updateProfile(); saveGameState();
+      toast("+300 ₽ за подработку", "green");
+      loadLeaderboard();
+    } catch (e) { toast(e.message, "red"); }
+  };
+
+  // ---------- Chat UI ----------
+  function renderChatList(){
+    const list = $("chat-list");
+    list.innerHTML = "";
+    Object.keys(S.chats).forEach(botName => {
+      const chat = S.chats[botName];
+      const last = chat[chat.length - 1];
+      const botLot = LOT_DATA.find(l => l.seller === botName);
+      const item = document.createElement("div");
+      item.className = "chat-item";
+      item.innerHTML = `
+        <div class="c-av ${colorFor(botName)}">
+          ${botLot ? `<img src="${IMAGES[botLot.img]}" onerror="this.style.display='none'">` : botName.charAt(0)}
+        </div>
+        <div class="c-info">
+          <div class="c-name">${botName}</div>
+          <div class="c-last">${last ? last.text : "Нет сообщений"}</div>
+        </div>
+        ${chat.some(m => m.who === "bot" && !m.read) ? '<div class="c-dot"></div>' : ''}
+      `;
+      item.onclick = () => openChat(botName);
+      list.appendChild(item);
+    });
+  }
+
+  function openChat(botName){
+    S.activeChat = botName;
+    $("chat-list").style.display = "none";
+    $("chat-view").classList.add("active");
+    $("chName").textContent = botName;
+    
+    const botLot = LOT_DATA.find(l => l.seller === botName);
+    const av = $("chAv");
+    av.className = "c-av " + colorFor(botName);
+    av.innerHTML = botLot ? `<img src="${IMAGES[botLot.img]}" onerror="this.style.display='none'">` : botName.charAt(0);
+    
+    // Mark read
+    S.chats[botName].forEach(m => m.read = true);
+    renderChatMessages();
+    renderChatActions();
+  }
+
+  window.closeChat = () => {
+    S.activeChat = null;
+    $("chat-view").classList.remove("active");
+    $("chat-list").style.display = "block";
+    renderChatList();
+  };
+
+  window.sendChatMessage = (event) => {
+    event.preventDefault();
+    if(!S.activeChat) return;
+    const input=$("chatInput"), message=input.value.trim(); if(!message) return;
+    const chat=S.chats[S.activeChat], bot=S.bots[S.activeChat], lot=LOT_DATA.find(l=>l.id===bot?.lotId);
+    chat.push({who:"me",text:message}); input.value="";
+    const amountMatch=message.replace(/\s/g,"").match(/(?:предлагаю|дам|цена|\bза\b)?(\d{2,6})(?:₽|руб)?/i);
+    if(amountMatch && lot && !S.owned.has(lot.id)){
+      const offer=Number(amountMatch[1]);
+      if(offer>=Math.round(lot.price*.88) && offer<=lot.price){
+        bot.negotiatedPrice=offer;
+        chat.push({who:"bot",text:`Договорились! Готов отдать за ${fmt(offer)} ₽. Нажми «Купить по договорённости», чтобы завершить сделку.`});
+      } else {
+        const counter=Math.max(1,Math.round(lot.price*.94));
+        chat.push({who:"bot",text:`Предложение услышал. Могу уступить до ${fmt(counter)} ₽. Как тебе такая цена?`});
+        bot.negotiatedPrice=counter;
+      }
+    } else {
+      chat.push({who:"bot",text:"Принял сообщение. Давай обсудим цену — напиши сумму предложения, например: 850 ₽."});
+    }
+    renderChatMessages(); renderChatActions(); renderChatList(); saveGameState();
+  };
+
+  function renderChatMessages(){
+    if(!S.activeChat) return;
+    const box = $("chat-messages");
+    box.innerHTML = "";
+    S.chats[S.activeChat].forEach(m => {
+      const b = document.createElement("div");
+      b.className = "bubble " + m.who;
+      b.textContent = m.text;
+      box.appendChild(b);
+    });
+    box.scrollTop = box.scrollHeight;
+  }
+
+  function renderChatActions(){
+    const box = $("chat-actions");
+    box.innerHTML = "";
+    if(!S.activeChat) return;
+    const bot = S.bots[S.activeChat];
+    if(!bot) return;
+    const lot = LOT_DATA.find(l => l.id === bot.lotId);
+    if(!lot) return;
+
+    const isOwned = S.owned.has(lot.id);
+    const dealPrice = bot.negotiatedPrice || lot.price;
+    const canAfford = S.balance >= dealPrice;
+
+    if(!isOwned){
+      const btn = document.createElement("button");
+      btn.className = "btn-primary";
+      btn.textContent = canAfford ? `Купить ${bot.negotiatedPrice ? "по договорённости " : "за "}${fmt(dealPrice)} ₽` : "Не хватает денег";
+      btn.disabled = !canAfford;
+      btn.onclick = () => { if(bot.negotiatedPrice){lot.price=bot.negotiatedPrice;bot.negotiatedPrice=null;} buyLot(lot.id); renderChatActions(); };
+      box.appendChild(btn);
+    } else {
+      const cdLeft = Math.ceil(((S.cooldowns[lot.id] || 0) - Date.now()) / 1000);
+      const btn = document.createElement("button");
+      btn.className = "btn-primary";
+      btn.textContent = cdLeft > 0 ? `Продать (кд ${cdLeft}с)` : `Продать (рынок)`;
+      btn.disabled = cdLeft > 0;
+      btn.onclick = () => { sellLot(lot.id, false); renderChatActions(); };
+      box.appendChild(btn);
+
+      if(S.bots[S.activeChat].buybackOffer){
+        const btn2 = document.createElement("button");
+        btn2.className = "btn-secondary";
+        btn2.textContent = `Выкуп за ${fmt(S.bots[S.activeChat].buybackOffer)} ₽`;
+        btn2.onclick = () => { sellLot(lot.id, true); renderChatActions(); };
+        box.appendChild(btn2);
+      }
+    }
+    const btnCancel = document.createElement("button");
+    btnCancel.className = "btn-secondary";
+    btnCancel.textContent = "Закрыть";
+    btnCancel.onclick = closeChat;
+    box.appendChild(btnCancel);
+  }
+
+  // ---------- Profile Render ----------
+  function renderProfileInv(){
+    const box = $("owned-list");
+    box.innerHTML = "";
+    if(S.owned.size === 0){
+      box.innerHTML = '<p style="grid-column:1/-1;text-align:center;color:var(--av-muted);font-size:13px;padding:20px;">Пока пусто. Купи кого-нибудь.</p>';
+      return;
+    }
+    S.owned.forEach(id => {
+      const lot = LOT_DATA.find(l => l.id === id);
+      const cdLeft = Math.ceil(((S.cooldowns[id] || 0) - Date.now()) / 1000);
+      const card = document.createElement("div");
+      card.className = "owned-card";
+      card.innerHTML = `
+        <div class="photo ${colorFor(lot.name)}">
+          <img src="${IMAGES[lot.img]}" onerror="this.style.display='none'">
+        </div>
+        <div class="info">
+          <div class="name">${lot.name}</div>
+          <div class="price">${fmt(lot.price)} ₽</div>
+          <button class="btn-sell" ${cdLeft > 0 ? 'disabled' : ''} onclick="sellLot(${lot.id}, false); renderProfileInv();">
+            ${cdLeft > 0 ? `Кд ${cdLeft}с` : "Продать"}
+          </button>
+        </div>
+      `;
+      box.appendChild(card);
+    });
+  }
+
+  // ---------- Nav ----------
+  window.switchPage = (pageId) => {
+    document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
+    document.querySelectorAll(".nav-item").forEach(n => n.classList.remove("active"));
+    $(pageId).classList.add("active");
+    document.querySelector(`.nav-item[data-page="${pageId}"]`).classList.add("active");
+    
+    if(pageId === "leaderboard") loadLeaderboard();
+    if(pageId === "profile") {
+      renderProfileInv();
+      updateProfile();
+    }
+    if(pageId === "chat-page") {
+      renderChatList();
+      if(S.activeChat) {
+        $("chat-list").style.display = "none";
+        $("chat-view").classList.add("active");
+      } else {
+        $("chat-view").classList.remove("active");
+        $("chat-list").style.display = "block";
+      }
+    }
+  };
+
+  // ---------- Init ----------
+  renderFeed();
+  updateWallet();
+  updateProfile();
+  $("authForm").addEventListener("submit", async (event) => {
+    event.preventDefault();
+    const name = $("playerName").value.trim();
+    const classCode = $("classCode").value.trim();
+    if (name.length < 2) { $("authError").textContent = "Введи настоящее имя (минимум 2 символа)."; return; }
+    $("authSubmit").disabled = true; $("authSubmit").textContent = "Создаём профиль…";
+    try { await registerPlayer(name, classCode); }
+    catch (e) { $("authError").textContent = e.message; }
+    finally { $("authSubmit").disabled = false; $("authSubmit").textContent = "Создать профиль"; }
+  });
+  // Reconnect the registered device on every visit; registration cannot be bypassed.
+  (async () => {
+    try {
+      const saved = JSON.parse(localStorage.getItem(USER_KEY) || "null");
+      if (saved) {
+        const data = await api("me", {});
+        currentUser = data.player;
+        S.balance = Number(currentUser.balance || 10000);
+        loadGameState(); updateWallet(); renderFeed(); renderProfileInv();
+        $("authGate").style.display = "none";
+        updateProfile(); loadLeaderboard();
+      }
+    } catch (e) {
+      localStorage.removeItem(USER_KEY);
+      $("authError").textContent = "Устройство не подтверждено. Зарегистрируйся ещё раз.";
+    }
+  })();
+  
+  // Update cooldowns visually every second
+  setInterval(()=>{
+    if($("profile").classList.contains("active")) renderProfileInv();
+    if(S.activeChat && $("chat-page").classList.contains("active")) renderChatActions();
+  }, 1000);
+
+})();
+</script>
+</body>
+</html>
